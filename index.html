@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4F46E5">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>همیار هوشمند تیزهوشان نهم | v7</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+:root{
+  --font:'Vazirmatn',-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;
+  --bg:#F1F5F9; --surface:#FFFFFF; --surface2:#F8FAFC;
+  --text:#0F172A; --muted:#64748B;
+  --primary:#4F46E5; --primary-soft:#EEF2FF;
+  --success:#059669; --success-soft:#ECFDF5;
+  --warning:#D97706; --warning-soft:#FFFBEB;
+  --danger:#DC2626; --danger-soft:#FEF2F2;
+  --purple:#7C3AED; --purple-soft:#F5F3FF;
+  --border:#E2E8F0; --shadow:0 4px 18px rgba(15,23,42,.06);
+  --radius:20px; --header-bg:rgba(241,245,249,.92);
+  --nav-bg:rgba(255,255,255,.96);
+}
+[data-theme="dark"]{
+  --bg:#0B1120; --surface:#1E293B; --surface2:#273549;
+  --text:#F8FAFC; --muted:#94A3B8;
+  --primary:#818CF8; --primary-soft:rgba(129,140,248,.16);
+  --success:#34D399; --success-soft:rgba(52,211,153,.16);
+  --warning:#FBBF24; --warning-soft:rgba(251,191,36,.16);
+  --danger:#F87171; --danger-soft:rgba(248,113,113,.16);
+  --purple:#A78BFA; --purple-soft:rgba(167,139,250,.16);
+  --border:#334155; --shadow:0 6px 24px rgba(0,0,0,.4);
+  --header-bg:rgba(11,17,32,.92); --nav-bg:rgba(30,41,59,.97);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:96px;transition:background .25s,color .25s;line-height:1.6;overflow-x:hidden}
+.app-header{position:sticky;top:0;z-index:40;background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 14px 8px;border-bottom:1px solid var(--border)}
+.header-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.greeting h1{font-size:.96rem;font-weight:800;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.greeting p{font-size:.7rem;color:var(--muted)}
+.title-pill{display:inline-flex;align-items:center;gap:3px;background:var(--primary-soft);color:var(--primary);padding:2px 8px;border-radius:99px;font-size:.65rem;font-weight:800}
+.icon-btn{width:40px;height:40px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s;flex-shrink:0}
+.icon-btn:active{transform:scale(.93)}
+.xp-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:.66rem;font-weight:700;color:var(--muted)}
+.xp-track{flex:1;height:7px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--purple));width:0%;transition:width .4s ease}
+.container{max-width:560px;margin:0 auto;padding:13px}
+.view{display:none;animation:fadeIn .22s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--surface);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:12px}
+.card-title{font-size:.92rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hero-card{background:linear-gradient(135deg,#4F46E5 0%,#7C3AED 60%,#9333EA 100%);color:#fff;border:none;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 10px 25px -5px rgba(79,70,229,.45);position:relative;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hero-quote{font-size:.79rem;opacity:.95;margin-top:5px;line-height:1.55;font-weight:600}
+.hero-badges{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.hero-badge{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);padding:4px 9px;border-radius:11px;font-size:.7rem;font-weight:800;display:flex;align-items:center;gap:4px}
+.hero-actions{display:flex;gap:7px;margin-top:11px}
+.mot-btn{flex:1;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 6px;border-radius:12px;font-weight:800;font-size:.76rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.mot-btn.sos{background:rgba(239,68,68,.35);border-color:rgba(255,255,255,.5)}
+.mot-btn.ai{background:rgba(16,185,129,.45);border-color:rgba(255,255,255,.6)}
+.mot-btn:active{transform:scale(.97)}
+.flex-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.flex-btn{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:8px 6px;font-size:.72rem;font-weight:700;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:var(--shadow);text-align:center;min-height:54px;justify-content:center}
+.flex-btn:active{transform:scale(.96)}
+.flex-btn.danger{color:var(--danger);border-color:var(--danger)}
+.flex-btn.primary{color:var(--primary);border-color:var(--primary)}
+.smart-btn{width:100%;min-height:46px;border-radius:14px;border:1px solid var(--primary);background:linear-gradient(135deg,var(--primary-soft),var(--purple-soft));color:var(--primary);font-weight:800;font-size:.84rem;cursor:pointer;margin-bottom:11px;display:flex;align-items:center;justify-content:center;gap:7px}
+.smart-btn:active{transform:scale(.98)}
+.override-banner{background:var(--warning-soft);border:1px solid var(--warning);color:var(--text);border-radius:14px;padding:9px 12px;margin-bottom:11px;font-size:.78rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.coach-box{background:var(--primary-soft);border:1px solid var(--primary);border-radius:16px;padding:11px 13px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+.coach-emoji{font-size:1.35rem;flex-shrink:0}
+.coach-text{font-size:.8rem;font-weight:700;line-height:1.55}
+.mission-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;font-size:.79rem;font-weight:600}
+.mission-item.done{background:var(--success-soft);border-color:var(--success);color:var(--success)}
+.mission-dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;border:2px solid var(--muted);flex-shrink:0}
+.mission-item.done .mission-dot{background:var(--success);border-color:var(--success);color:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:10px 5px;text-align:center;box-shadow:var(--shadow)}
+.stat-num{font-size:1.04rem;font-weight:900;color:var(--primary)}
+.stat-num.green{color:var(--success)} .stat-num.amber{color:var(--warning)} .stat-num.purple{color:var(--purple)}
+.stat-label{font-size:.64rem;color:var(--muted);margin-top:2px}
+.days-scroll{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.days-scroll::-webkit-scrollbar{display:none}
+.day-pill{flex:0 0 auto;min-width:62px;padding:8px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-weight:700;font-size:.77rem;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.day-pill.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 6px 14px rgba(79,70,229,.3)}
+.today-dot{display:block;width:5px;height:5px;border-radius:50%;background:currentColor;margin:2px auto 0}
+.mod-dot{position:absolute;top:4px;left:6px;width:6px;height:6px;border-radius:50%;background:var(--warning)}
+.subject-list{display:flex;flex-wrap:wrap;gap:6px}
+.subject-chip{background:var(--surface2);border:1px solid var(--border);padding:4px 9px;border-radius:11px;font-size:.74rem;display:flex;align-items:center;gap:4px}
+.subject-chip.key{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:700}
+.subject-chip small{color:var(--muted);font-size:.66rem}
+.task-item{display:flex;align-items:center;gap:7px;padding:10px 10px;border-radius:14px;background:var(--surface2);border:1px solid var(--border);margin-bottom:7px;transition:transform .12s,opacity .2s;min-height:50px}
+.task-item.tizo{border-right:4px solid var(--purple)}
+.task-item.quran{border-right:4px solid var(--success)}
+.task-item.custom{border-right:4px solid var(--warning)}
+.task-item.done{opacity:.56}
+.task-item.done .task-text{text-decoration:line-through}
+.task-main{display:flex;align-items:center;gap:8px;flex:1;cursor:pointer;min-width:0}
+.check-circle{width:23px;height:23px;border-radius:8px;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:900;font-size:.78rem;transition:all .2s}
+.task-item.done .check-circle{background:var(--success);border-color:var(--success);color:#fff}
+.task-text{font-size:.81rem;font-weight:600;word-break:break-word}
+.task-sub{font-size:.68rem;color:var(--muted)}
+.task-actions{display:flex;gap:3px;flex-shrink:0}
+.t-act{background:var(--surface);border:1px solid var(--border);border-radius:8px;width:26px;height:26px;font-size:.68rem;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);padding:0}
+.t-act:active{transform:scale(.92)}
+.t-act.del{color:var(--danger)}
+.progress-track{width:100%;height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.progress-fill{height:100%;border-radius:99px;background:var(--primary);transition:width .35s ease}
+.ring-wrap{position:relative;width:200px;height:200px;margin:6px auto 10px;display:flex;align-items:center;justify-content:center}
+.ring-wrap svg{transform:rotate(-90deg);width:200px;height:200px}
+.ring-bg{stroke:var(--surface2)}
+.ring-fg{stroke:var(--success);stroke-linecap:round;transition:stroke-dashoffset .4s ease}
+.ring-center{position:absolute;text-align:center}
+.ring-time{font-size:2.05rem;font-weight:900;direction:ltr;letter-spacing:1px;line-height:1.1}
+.ring-sub{font-size:.72rem;color:var(--muted);margin-top:3px}
+.pills{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+.pill-btn{flex:1;padding:8px 4px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:700;font-size:.74rem;cursor:pointer;min-height:40px;min-width:55px}
+.pill-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pill-btn.q-active{background:var(--success);color:#fff;border-color:var(--success)}
+.btn-row{display:flex;gap:8px}
+.btn{flex:1;min-height:46px;border-radius:14px;border:none;font-weight:800;font-size:.84rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-success{background:var(--success);color:#fff}
+.btn-soft{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-sm{min-height:36px;padding:0 11px;font-size:.75rem;flex:0 0 auto}
+.chart-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.chart-day{width:52px;font-size:.7rem;color:var(--muted)}
+.chart-bar-bg{flex:1;height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.chart-bar-fill{height:100%;border-radius:99px;background:var(--success);transition:width .3s}
+.chart-bar-fill.primary{background:var(--primary)}
+.chart-val{width:42px;font-size:.7rem;font-weight:700;text-align:left}
+.input-group{display:flex;gap:7px;margin-bottom:10px;flex-direction:column}
+select,input[type="text"],input[type="number"],input[type="date"],textarea{width:100%;min-height:42px;padding:8px 11px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:.81rem;font-family:inherit;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--primary)}
+.sub-tabs{display:flex;gap:5px;margin-bottom:11px;background:var(--surface2);padding:3px;border-radius:13px;overflow-x:auto}
+.sub-tab{flex:1;padding:7px 6px;border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.74rem;border-radius:10px;cursor:pointer;white-space:nowrap}
+.sub-tab.active{background:var(--surface);color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.err-card{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:10px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.err-tag{font-size:.67rem;font-weight:800;color:var(--primary);background:var(--primary-soft);padding:2px 7px;border-radius:7px;display:inline-block;margin-bottom:3px}
+.err-del{background:var(--danger-soft);color:var(--danger);border:none;width:34px;height:34px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:900}
+.flashcard{background:linear-gradient(135deg,var(--surface2),var(--surface));border:2px dashed var(--primary);border-radius:18px;padding:18px;text-align:center;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;margin-bottom:10px}
+.check-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);margin-bottom:6px;cursor:pointer;font-size:.79rem}
+.check-item.done{opacity:.55;text-decoration:line-through}
+.badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.badge-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:11px;text-align:center;opacity:.55;transition:all .2s}
+.badge-card.unlocked{opacity:1;border-color:var(--warning);background:var(--warning-soft)}
+.badge-icon{font-size:1.55rem;margin-bottom:3px}
+.badge-name{font-size:.77rem;font-weight:800}
+.badge-desc{font-size:.66rem;color:var(--muted);margin-top:2px}
+.quote-box{background:linear-gradient(135deg,var(--primary-soft),var(--purple-soft));border:1px solid var(--primary);border-radius:18px;padding:15px;text-align:center;margin-bottom:12px}
+.quote-text{font-size:.95rem;font-weight:800;line-height:1.7;min-height:54px;display:flex;align-items:center;justify-content:center}
+.timeline-item{position:relative;padding-right:22px;margin-bottom:13px}
+.timeline-item::before{content:'';position:absolute;right:5px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--primary)}
+.timeline-item:not(:last-child)::after{content:'';position:absolute;right:9.5px;top:18px;bottom:-15px;width:2px;background:var(--border)}
+.timeline-item h4{font-size:.84rem;margin-bottom:2px}
+.timeline-item p{font-size:.75rem;color:var(--muted)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav-btn{flex:1;border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:12px;font-size:.62rem;font-weight:700;cursor:pointer;min-height:48px}
+.nav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn.active{color:var(--primary);background:var(--primary-soft)}
+.ai-fab{position:fixed;bottom:72px;left:14px;z-index:60;width:54px;height:54px;border-radius:50%;border:none;background:linear-gradient(135deg,#10B981,#4F46E5);color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:0 8px 22px rgba(79,70,229,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.ai-fab:active{transform:scale(.92)}
+.toast{position:fixed;bottom:84px;right:50%;transform:translateX(50%) translateY(20px);background:var(--text);color:var(--bg);padding:8px 15px;border-radius:99px;font-size:.77rem;font-weight:700;opacity:0;pointer-events:none;transition:all .25s;z-index:120;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+.undo-toast{position:fixed;bottom:128px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:7px 10px 7px 8px;border-radius:99px;display:none;align-items:center;gap:8px;z-index:130;font-size:.75rem;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}
+.undo-toast.show{display:flex}
+.undo-toast button{background:var(--primary);color:#fff;border:none;border-radius:99px;padding:5px 10px;font-size:.72rem;font-weight:800;cursor:pointer;font-family:inherit}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:90;display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(4px)}
+.modal-bg.show{display:flex}
+.modal{background:var(--surface);border-radius:20px;padding:16px;width:100%;max-width:430px;border:1px solid var(--border);box-shadow:var(--shadow);max-height:88vh;overflow-y:auto}
+.ai-modal-card{background:var(--surface);border-radius:22px;width:100%;max-width:440px;height:82vh;max-height:640px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ai-header{background:linear-gradient(135deg,#10B981,#4F46E5);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.92rem}
+.ai-header small{font-weight:600;font-size:.7rem;opacity:.9;display:block}
+.ai-close{background:rgba(255,255,255,.22);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:.9rem}
+.ai-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;background:var(--bg)}
+.ai-msg{max-width:86%;padding:9px 12px;border-radius:16px;font-size:.8rem;line-height:1.6;word-break:break-word}
+.ai-msg.user{align-self:flex-start;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+.ai-msg.bot{align-self:flex-end;background:var(--surface);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
+.ai-action-tag{display:inline-block;margin-top:5px;background:var(--success-soft);color:var(--success);border:1px solid var(--success);padding:2px 7px;border-radius:7px;font-size:.67rem;font-weight:800}
+.ai-suggest{display:flex;flex-wrap:wrap;gap:5px;padding:2px 0 4px}
+.ai-schip{background:var(--primary-soft);border:1px solid var(--primary);color:var(--primary);padding:4px 9px;border-radius:99px;font-size:.68rem;font-weight:700;cursor:pointer;font-family:inherit}
+.ai-quick-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--surface);border-top:1px solid var(--border);scrollbar-width:none}
+.ai-quick-chips::-webkit-scrollbar{display:none}
+.ai-chip{flex:0 0 auto;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:99px;font-size:.71rem;font-weight:700;cursor:pointer;font-family:inherit}
+.ai-input-row{display:flex;gap:6px;padding:9px 10px;background:var(--surface);border-top:1px solid var(--border);align-items:center}
+.ai-input-row input{flex:1;min-height:40px;border-radius:99px;padding:8px 13px;margin:0}
+.ai-send-btn{width:42px;height:42px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:1rem;cursor:pointer;flex-shrink:0}
+.ai-mic-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:.95rem;cursor:pointer;flex-shrink:0}
+.ai-mic-btn.rec{background:var(--danger);color:#fff;border-color:var(--danger)}
+.motivation-card{background:linear-gradient(160deg,#1E1B4B 0%,#312E81 55%,#4F46E5 100%);color:#fff;border:none;border-radius:24px;padding:20px 16px;width:100%;max-width:430px;box-shadow:0 20px 50px rgba(0,0,0,.55);text-align:center;position:relative;overflow:hidden}
+.motivation-glow{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:220px;height:220px;background:radial-gradient(circle,rgba(168,85,247,.55),transparent 70%);pointer-events:none}
+.motivation-badge{display:inline-block;background:rgba(255,255,255,.16);padding:3px 11px;border-radius:99px;font-size:.73rem;font-weight:800;margin-bottom:8px}
+.motivation-quote{font-size:.98rem;font-weight:800;line-height:1.75;margin:10px 0;min-height:84px;display:flex;align-items:center;justify-content:center}
+.motivation-promise{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:13px;padding:9px 11px;font-size:.76rem;margin:10px 0;line-height:1.55}
+.motivation-stats{display:flex;justify-content:space-around;gap:6px;margin:10px 0;background:rgba(0,0,0,.22);border-radius:13px;padding:8px 5px;font-size:.72rem;font-weight:700}
+.modal-close-x{position:absolute;top:9px;left:9px;background:rgba(255,255,255,.18);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:.95rem;cursor:pointer}
+.badge{font-size:.67rem;padding:3px 8px;border-radius:99px;font-weight:800}
+.badge-purple{background:var(--purple-soft);color:var(--purple)}
+.badge-green{background:var(--success-soft);color:var(--success)}
+.badge-amber{background:var(--warning-soft);color:var(--warning)}
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:8px}
+.setting-row:last-child{border-bottom:none}
+.setting-row label{font-size:.79rem;font-weight:600}
+.setting-row select{width:130px;min-height:36px}
+.switch{width:46px;height:26px;border-radius:99px;background:var(--border);position:relative;cursor:pointer;border:none;transition:background .2s;flex-shrink:0}
+.switch.on{background:var(--primary)}
+.switch::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch.on::after{transform:translateX(-20px)}
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:999;display:none}
+.event-row{display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:.78rem;font-weight:700}
+.weak-row{margin-bottom:7px;font-size:.76rem;font-weight:700}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<header class="app-header">
+  <div class="header-top">
+    <div class="greeting">
+      <h1 id="greeting-title">سلام قهرمان 👋 <span class="title-pill" id="level-badge">تازه‌کار</span></h1>
+      <p id="date-sub">در حال بارگذاری...</p>
+    </div>
+    <button class="icon-btn" id="theme-toggle" aria-label="تغییر تم">
+      <svg id="theme-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+  <div class="xp-bar-wrap">
+    <span id="xp-text">XP: ۰ / ۱۰۰</span>
+    <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+  </div>
+</header>
+<main class="container">
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div style="font-size:1rem;font-weight:900" id="hero-day-title">برنامه امروز</div>
+          <div class="hero-quote" id="hero-quote">هر روز یک قدم به تیزهوشان نزدیک‌تر!</div>
+        </div>
+        <div style="font-size:1.7rem">🎯</div>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">🔥 استریک: <span id="hero-streak">۰</span> روز</div>
+        <div class="hero-badge">⚡ XP: <span id="hero-xp">۰</span></div>
+        <div class="hero-badge">⏳ تا آزمون: <span id="hero-countdown">۰</span> روز</div>
+      </div>
+      <div class="hero-actions">
+        <button class="mot-btn" id="open-motivation-btn">✨ انگیزه</button>
+        <button class="mot-btn sos" id="open-sos-btn">🆘 کمک فوری</button>
+        <button class="mot-btn ai" id="open-ai-hero-btn">🤖 هوش مصنوعی</button>
+      </div>
+    </div>
+
+    <div class="flex-bar">
+      <button class="flex-btn" id="btn-today-holiday">🏖️ <span>امروز تعطیل/سبک</span></button>
+      <button class="flex-btn primary" id="btn-swap-days">🔄 <span>جابه‌جایی امروز/فردا</span></button>
+      <button class="flex-btn danger" id="btn-move-tizo">⏩ <span>کلاس تیزهوشان به فردا</span></button>
+    </div>
+
+    <button class="smart-btn" id="open-smart-plan-btn">🧠 برنامه‌ساز هوشمند امروز</button>
+
+    <div id="override-banner-wrap"></div>
+
+    <div class="coach-box">
+      <div class="coach-emoji">🧠</div>
+      <div class="coach-text" id="coach-text">در حال آماده‌سازی پیام مربی...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🎯 ۳ مأموریت روزانه (+۵۰ XP)</span>
+        <span class="badge badge-amber" id="missions-status">۰ از ۳</span>
+      </div>
+      <div id="missions-container"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num" id="home-today-pct">۰٪</div><div class="stat-label">تسک‌های امروز</div></div>
+      <div class="stat-card"><div class="stat-num green" id="home-quran-min">۰ د</div><div class="stat-label">قرآن امروز</div></div>
+      <div class="stat-card"><div class="stat-num amber" id="home-study-min">۰ د</div><div class="stat-label">تمرکز امروز</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🚀 تسک‌های امروز</span>
+        <span class="badge badge-purple" id="planned-badge">باقی‌مانده: ۰ د</span>
+      </div>
+      <div id="home-tasks-container"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📖 پیشرفت قرآن امروز</span>
+        <button class="btn btn-success btn-sm" onclick="switchView('quran')">تایمر قرآن</button>
+      </div>
+      <div class="progress-track" style="margin-bottom:7px;"><div class="progress-fill" id="home-quran-bar" style="width:0%;background:var(--success)"></div></div>
+      <div style="font-size:.75rem;color:var(--muted)" id="home-quran-desc">هدف روزانه: ۹۰ دقیقه</div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="view" id="view-plan">
+    <div class="sub-tabs" id="plan-subtabs">
+      <button class="sub-tab active" data-ptab="week">📅 برنامه هفتگی</button>
+      <button class="sub-tab" data-ptab="syllabus">📚 چک‌لیست تیزهوشان</button>
+    </div>
+    <div id="ptab-week">
+      <div class="card">
+        <div class="card-title"><span>📅 انتخاب روز هفته</span><span class="badge badge-purple" id="tizo-summary">تیزهوشان</span></div>
+        <div class="days-scroll" id="days-picker"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span id="selected-day-title">برنامه روز</span><span class="badge badge-green" id="day-progress-badge">۰٪</span></div>
+        <div class="progress-track" style="margin-bottom:11px;"><div class="progress-fill" id="day-progress-bar" style="width:0%"></div></div>
+        <div style="font-size:.73rem;font-weight:700;color:var(--muted);margin-bottom:5px;">🏫 مدرسه صبح (امید):</div>
+        <div class="subject-list" id="school-subjects" style="margin-bottom:11px;"></div>
+        <input type="text" id="plan-search" placeholder="🔍 جستجو در تسک‌های این روز..." style="margin-bottom:8px;">
+        <div style="font-size:.73rem;font-weight:700;color:var(--muted);margin-bottom:5px;">🎯 تسک‌های روز (✏️ ویرایش، 📝 یادداشت، ⏩ فردا، ✕ حذف):</div>
+        <div id="tasks-container"></div>
+        <div class="input-group" style="margin-top:9px;">
+          <input type="text" id="new-task-input" placeholder="افزودن کار شخصی برای این روز...">
+          <button class="btn btn-primary btn-sm" id="add-custom-task" style="width:100%;">+ افزودن به برنامه این روز</button>
+        </div>
+      </div>
+    </div>
+    <div id="ptab-syllabus" style="display:none;">
+      <div class="card">
+        <div class="card-title"><span>📚 چک‌لیست مباحث تیزهوشان نهم</span><span class="badge badge-green" id="syllabus-pct">۰٪</span></div>
+        <div class="pills" id="syllabus-subject-pills">
+          <button class="pill-btn active" data-sub="ریاضی">ریاضی</button>
+          <button class="pill-btn" data-sub="علوم/فیزیک">علوم/فیزیک</button>
+          <button class="pill-btn" data-sub="هوش">هوش</button>
+          <button class="pill-btn" data-sub="ادبیات">ادبیات</button>
+          <button class="pill-btn" data-sub="عربی/زبان">عربی/زبان</button>
+        </div>
+        <div id="syllabus-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QURAN -->
+  <section class="view" id="view-quran">
+    <div class="card" style="text-align:center;">
+      <div class="card-title" style="justify-content:center;"><span>📖 تایمر قرائت قرآن</span></div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 220 220">
+          <circle class="ring-bg" cx="110" cy="110" r="96" fill="none" stroke-width="14"/>
+          <circle class="ring-fg" id="q-ring" cx="110" cy="110" r="96" fill="none" stroke-width="14" stroke-dasharray="603.18" stroke-dashoffset="603.18"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-time" id="q-display">60:00</div>
+          <div class="ring-sub" id="q-status-text">آماده شروع</div>
+        </div>
+      </div>
+      <div style="font-size:.79rem;color:var(--muted);margin-bottom:9px;">امروز: <strong id="q-today-str" style="color:var(--success)">۰</strong> دقیقه • <strong id="q-pages-today" style="color:var(--primary)">۰</strong> صفحه/جزء</div>
+      <div class="pills" id="q-presets">
+        <button class="pill-btn" data-min="30">۳۰ د</button>
+        <button class="pill-btn active q-active" data-min="60">۶۰ د</button>
+        <button class="pill-btn" data-min="90">۹۰ د</button>
+        <button class="pill-btn" data-min="120">۱۲۰ د</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-success" id="q-start">▶ شروع قرائت</button>
+        <button class="btn btn-soft" id="q-reset" style="flex:.45;">ریست</button>
+      </div>
+      <div class="btn-row" style="margin-top:7px;">
+        <button class="btn btn-soft" id="q-add-15">+ ۱۵ دقیقه</button>
+        <button class="btn btn-soft" id="q-add-page">+ ۱ صفحه / جزء</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>📊 آمار مطالعه قرآن</span><span class="badge badge-green" id="q-total-badge">کل: ۰ دقیقه</span></div>
+      <div class="chart-row"><div class="chart-day">امروز</div><div class="chart-bar-bg"><div class="chart-bar-fill" id="q-today-bar" style="width:0%"></div></div><div class="chart-val" id="q-today-val">۰ د</div></div>
+      <div class="chart-row"><div class="chart-day">این هفته</div><div class="chart-bar-bg"><div class="chart-bar-fill" id="q-week-bar" style="width:0%"></div></div><div class="chart-val" id="q-week-val">۰ د</div></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:9px 0;">
+      <div style="font-size:.75rem;font-weight:700;margin-bottom:6px;color:var(--muted);">۷ روز گذشته:</div>
+      <div id="q-week-list"></div>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section class="view" id="view-study">
+    <div class="sub-tabs" id="study-subtabs">
+      <button class="sub-tab active" data-stab="focus">⏱️ تمرکز</button>
+      <button class="sub-tab" data-stab="exams">📊 آزمون‌ها</button>
+      <button class="sub-tab" data-stab="errors">📝 اشتباهات</button>
+    </div>
+    <div id="stab-focus">
+      <div class="card" style="text-align:center;">
+        <div class="card-title" style="justify-content:center;"><span>⏱️ تایمر تمرکز هوشمند</span></div>
+        <div style="font-size:2.5rem;font-weight:900;direction:ltr;margin:8px 0;color:var(--primary);" id="p-display">50:00</div>
+        <div style="font-size:.79rem;color:var(--muted);margin-bottom:10px;" id="p-status">درس یا تسک رو انتخاب کن</div>
+        <select id="p-subject" style="margin-bottom:8px;">
+          <option>ریاضی</option><option>فیزیک</option><option>علوم</option>
+          <option>هوش و استعداد تحلیلی</option><option>ادبیات فارسی</option>
+          <option>عربی</option><option>زبان انگلیسی</option><option>مطالعات اجتماعی</option><option>قرآن</option>
+        </select>
+        <div style="font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:4px;text-align:right;">تسک مرتبط (اختیاری):</div>
+        <select id="p-task-link" style="margin-bottom:9px;"></select>
+        <div class="pills" id="p-presets">
+          <button class="pill-btn" data-min="25">۲۵ د</button>
+          <button class="pill-btn active" data-min="50">۵۰ د</button>
+          <button class="pill-btn" data-min="90">۹۰ د</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="p-start">▶ شروع تمرکز</button>
+          <button class="btn btn-soft" id="p-reset" style="flex:.45;">ریست</button>
+        </div>
+        <div class="setting-row" style="margin-top:9px;border:none;padding:4px 0;">
+          <label style="font-size:.76rem;">صدای سفید تمرکز (آفلاین)</label>
+          <button class="switch" id="noise-btn"></button>
+        </div>
+      </div>
+    </div>
+    <div id="stab-exams" style="display:none;">
+      <div class="card">
+        <div class="card-title"><span>📊 ثبت آزمون شبیه‌ساز</span><span class="badge badge-purple" id="exam-avg-badge">میانگین: ۰٪</span></div>
+        <div class="input-group">
+          <input type="text" id="exam-title" placeholder="نام آزمون">
+          <input type="number" id="exam-score" min="0" max="100" placeholder="درصد (۰ تا ۱۰۰)">
+          <button class="btn btn-primary btn-sm" id="exam-add">ثبت درصد آزمون (+۲۰ XP)</button>
+        </div>
+        <div id="exam-list"></div>
+      </div>
+    </div>
+    <div id="stab-errors" style="display:none;">
+      <div class="card">
+        <div class="card-title"><span>📝 دفتر اشتباهات و فلش‌کارت</span><span class="badge badge-purple" id="err-count-badge">۰ مورد</span></div>
+        <div class="input-group">
+          <select id="err-subject">
+            <option>ریاضی</option><option>فیزیک</option><option>علوم</option>
+            <option>هوش</option><option>ادبیات</option><option>عربی / زبان</option><option>مطالعات</option>
+          </select>
+          <input type="text" id="err-desc" placeholder="نکته یا اشتباه تست...">
+          <div class="btn-row">
+            <button class="btn btn-primary" id="err-add">افزودن (+۱۰ XP)</button>
+            <button class="btn btn-soft" id="flashcard-mode-btn">مرور فلش‌کارت 🃏</button>
+          </div>
+        </div>
+        <div id="err-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section class="view" id="view-more">
+    <div class="sub-tabs" id="more-subtabs">
+      <button class="sub-tab active" data-mtab="motivation">🔥 انگیزه</button>
+      <button class="sub-tab" data-mtab="ai">🤖 AI</button>
+      <button class="sub-tab" data-mtab="analysis">📈 تحلیل</button>
+      <button class="sub-tab" data-mtab="roadmap">🗺️ نقشه راه</button>
+      <button class="sub-tab" data-mtab="settings">⚙️ تنظیمات</button>
+    </div>
+
+    <div id="mtab-motivation">
+      <div class="quote-box">
+        <div style="font-size:.74rem;font-weight:800;color:var(--primary);margin-bottom:6px;">✨ جمله انگیزشی لحظه‌ای</div>
+        <div class="quote-text" id="hub-quote-text">هر روز یک قدم به تیزهوشان نزدیک‌تر!</div>
+        <button class="btn btn-primary btn-sm" id="hub-next-quote" style="margin-top:10px;width:100%;">🔄 جمله بعدی</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>🏅 نشان‌ها</span><span class="badge badge-amber" id="badges-count">۰ از ۸</span></div>
+        <div class="badges-grid" id="badges-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>💡 چرایی من (Vision)</span></div>
+        <textarea id="vision-input" rows="2" placeholder="چرا می‌خوام تیزهوشان قبول بشم؟..."></textarea>
+        <button class="btn btn-soft btn-sm" id="save-vision-btn" style="width:100%;margin-top:7px;">ذخیره انگیزه من</button>
+      </div>
+    </div>
+
+    <div id="mtab-ai" style="display:none;">
+      <div class="card">
+        <div class="card-title"><span>🤖 دستیار مینی هوش مصنوعی</span></div>
+        <p style="font-size:.79rem;color:var(--muted);margin-bottom:10px;line-height:1.6;">می‌تونی چند دستور رو با «و» پشت هم بگی، مثلاً: «امروز تعطیله و ۳۰ دقیقه قرآن خوندم». هر تغییر مهم هم قابل «برگردون» شدنه.</p>
+        <button class="btn btn-primary" id="open-ai-tab-btn" style="width:100%;">💬 باز کردن چت هوش مصنوعی</button>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>🌐 اتصال اختیاری Gemini</span></div>
+        <p style="font-size:.74rem;color:var(--muted);margin-bottom:8px;">بدون کلید هم آفلاین کار می‌کنه؛ با کلید رایگان Gemini هوشمندتر می‌شه.</p>
+        <div class="input-group">
+          <input type="text" id="gemini-key-input" placeholder="کلید Gemini API (اختیاری)...">
+          <button class="btn btn-soft btn-sm" id="save-gemini-key">ذخیره کلید</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mtab-analysis" style="display:none;">
+      <div class="card">
+        <div class="card-title"><span>📈 تحلیل عملکرد</span></div>
+        <div id="analysis-stats" class="stats-grid"></div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--muted);margin:6px 0;">🔥 حرارت ۷ روز اخیر (تمرکز + قرآن):</div>
+        <div id="heatmap"></div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--muted);margin:10px 0 6px;">🎯 نقاط ضعف پیشنهادی:</div>
+        <div id="weak-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📅 رویدادهای مهم</span></div>
+        <div id="events-countdown"></div>
+      </div>
+    </div>
+
+    <div id="mtab-roadmap" style="display:none;">
+      <div class="card">
+        <div class="card-title"><span>🗺️ نقشه راه تا آخر اردیبهشت</span></div>
+        <div class="timeline-item"><h4>۱. دی و بهمن — تثبیت و امتحانات</h4><p>تسلط کامل بر کتاب درسی، تست موضوعی ریاضی (ربیعی) و علوم (رسولیان)، نمره ۲۰ نوبت اول.</p></div>
+        <div class="timeline-item"><h4>۲. اسفند و نوروز — دوره طلایی</h4><p>روزی ۴ تا ۵ ساعت مطالعه؛ فیزیک، هوش تحلیلی، ریاضی + آزمون‌های شبیه‌ساز.</p></div>
+        <div class="timeline-item"><h4>۳. فروردین تا آخر اردیبهشت — جمع‌بندی</h4><p>هر جمعه آزمون جامع زمان‌دار + مرور دفتر اشتباهات + کتاب‌های مدرسه برای خرداد.</p></div>
+      </div>
+    </div>
+
+    <div id="mtab-settings" style="display:none;">
+      <div class="card">
+        <div class="card-title"><span>⚙️ تنظیمات کلاس‌ها و قرآن</span></div>
+        <div class="setting-row"><label>روز کلاس فیزیک:</label><select id="sel-physics"></select></div>
+        <div class="setting-row"><label>روز کلاس هوش:</label><select id="sel-iq"></select></div>
+        <div class="setting-row"><label>روز کلاس ریاضی:</label><select id="sel-math"></select></div>
+        <div class="setting-row"><label>هدف روزانه قرآن:</label>
+          <select id="sel-qgoal"><option value="60">۶۰ دقیقه</option><option value="90">۹۰ دقیقه</option><option value="120">۱۲۰ دقیقه</option></select>
+        </div>
+        <div class="setting-row"><label>تاریخ آزمون تیزهوشان:</label><input type="date" id="sel-examdate" style="width:135px;min-height:36px;"></div>
+        <div class="setting-row"><label>تم خودکار (روز/شب)</label><button class="switch" id="auto-theme-btn"></button></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>📅 رویدادهای مهم (میان‌ترم، آزمون...)</span></div>
+        <div class="input-group">
+          <input type="text" id="event-title" placeholder="عنوان رویداد">
+          <input type="date" id="event-date">
+          <button class="btn btn-primary btn-sm" id="event-add">+ افزودن رویداد</button>
+        </div>
+        <div id="events-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>💾 پشتیبان‌گیری و اعلان</span></div>
+        <div class="setting-row"><label>اعلان یادآوری</label><button class="switch" id="notif-btn"></button></div>
+        <div class="btn-row" style="margin-top:9px;flex-wrap:wrap;">
+          <button class="btn btn-soft btn-sm" id="export-btn">📤 خروجی</button>
+          <button class="btn btn-soft btn-sm" id="import-btn">📥 بازیابی</button>
+          <button class="btn btn-soft btn-sm" id="reset-all-btn" style="color:var(--danger)">🗑️ ریست</button>
+        </div>
+        <div id="backup-hint" style="font-size:.72rem;color:var(--muted);margin-top:7px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button class="ai-fab" id="ai-fab">🤖</button>
+
+<!-- AI MODAL -->
+<div class="modal-bg" id="ai-modal">
+  <div class="ai-modal-card">
+    <div class="ai-header">
+      <div>🤖 دستیار هوشمند برنامه<small id="ai-mode-label">حالت آفلاین</small></div>
+      <button class="ai-close" id="close-ai-modal">✕</button>
+    </div>
+    <div class="ai-messages" id="ai-messages"></div>
+    <div class="ai-quick-chips">
+      <button class="ai-chip">امروز تعطیله و ۳۰ دقیقه قرآن خوندم</button>
+      <button class="ai-chip">کلاس فیزیک امروز کنسل شد ببرش فردا</button>
+      <button class="ai-chip">برای فردا ۱۰ تست ریاضی اضافه کن</button>
+      <button class="ai-chip">برنامه امروز چیه؟</button>
+      <button class="ai-chip">انگیزه بده</button>
+      <button class="ai-chip">هدف قرآن ۱۲۰ دقیقه</button>
+      <button class="ai-chip">جابه‌جایی امروز و فردا</button>
+      <button class="ai-chip">برگردون</button>
+    </div>
+    <div class="ai-input-row">
+      <button class="ai-mic-btn" id="ai-mic-btn">🎤</button>
+      <input type="text" id="ai-input" placeholder="دستورت رو به فارسی بنویس...">
+      <button class="ai-send-btn" id="ai-send-btn">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- SMART PLAN MODAL -->
+<div class="modal-bg" id="smart-plan-modal">
+  <div class="modal">
+    <div class="card-title"><span>🧠 برنامه‌ساز هوشمند امروز</span><button class="err-del" id="close-smart-plan">✕</button></div>
+    <p style="font-size:.77rem;color:var(--muted);margin-bottom:8px;">بر اساس وضعیت امروزت این پیشنهادها ساخته شد؛ هرکدوم رو خواستی انتخاب کن:</p>
+    <div id="smart-plan-list"></div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="btn btn-primary" id="smart-plan-add">افزودن انتخاب‌شده‌ها</button>
+      <button class="btn btn-soft" id="smart-plan-refresh" style="flex:.4;">🔄</button>
+    </div>
+  </div>
+</div>
+
+<!-- MOTIVATION MODAL -->
+<div class="modal-bg" id="motivation-modal">
+  <div class="motivation-card">
+    <button class="modal-close-x" id="close-motivation">✕</button>
+    <div class="motivation-glow"></div>
+    <div class="motivation-badge" id="mot-date-badge">✨ انگیزه امروز</div>
+    <div class="motivation-quote" id="mot-quote">هر روز یک قدم به تیزهوشان نزدیک‌تر!</div>
+    <div class="motivation-promise" id="mot-promise">🎯 عهد امروز: حداقل ۱ ساعت قرآن + تسک‌های اصلی</div>
+    <div class="motivation-stats">
+      <div>🔥 استریک: <span id="mot-streak">۰</span></div>
+      <div>🏆 عنوان: <span id="mot-title">تازه‌کار</span></div>
+      <div>⏳ تا آزمون: <span id="mot-days">۰</span> روز</div>
+    </div>
+    <div class="btn-row" style="margin-top:10px;">
+      <button class="btn btn-success" id="mot-go-btn" style="background:#22C55E;color:#052E16;">🚀 شروع قدرتمند</button>
+      <button class="btn btn-soft" id="mot-next-btn" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);">🔄 جمله بعدی</button>
+    </div>
+    <div class="btn-row" style="margin-top:7px;" id="sos-actions" hidden>
+      <button class="btn btn-soft btn-sm" id="sos-quran-btn" style="background:rgba(34,197,94,.25);color:#fff;border:1px solid rgba(255,255,255,.3);">📖 شروع فوری ۱۵ د قرآن</button>
+      <button class="btn btn-soft btn-sm" id="sos-focus-btn" style="background:rgba(129,140,248,.3);color:#fff;border:1px solid rgba(255,255,255,.3);">⏱️ شروع فوری ۲۵ د تمرکز</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEVELUP MODAL -->
+<div class="modal-bg" id="levelup-modal">
+  <div class="motivation-card" style="background:linear-gradient(160deg,#B45309 0%,#D97706 55%,#F59E0B 100%);">
+    <div class="motivation-glow"></div>
+    <div style="font-size:2.6rem;margin:4px 0;">🏆</div>
+    <div class="motivation-badge">ارتقای سطح! 🎉</div>
+    <div class="motivation-quote" id="levelup-text">تبریک!</div>
+    <div class="btn-row" style="margin-top:12px;"><button class="btn" id="close-levelup" style="background:#1E293B;color:#fff;">ادامه بدهیم 🚀</button></div>
+  </div>
+</div>
+
+<!-- EOD MODAL -->
+<div class="modal-bg" id="eod-modal">
+  <div class="modal">
+    <div class="card-title"><span>🌙 خلاصه امروز</span><button class="err-del" id="close-eod">✕</button></div>
+    <div id="eod-content"></div>
+    <button class="btn btn-primary" id="eod-ok" style="width:100%;margin-top:10px;">فهمیدم، فردا قوی‌تر 💪</button>
+  </div>
+</div>
+
+<!-- FLASHCARD MODAL -->
+<div class="modal-bg" id="flashcard-modal">
+  <div class="modal">
+    <div class="card-title"><span>🃏 مرور فلش‌کارت</span><button class="err-del" id="close-flashcard">✕</button></div>
+    <div class="flashcard" id="flashcard-box">
+      <span class="err-tag" id="fc-subject">ریاضی</span>
+      <div id="fc-desc" style="font-size:.93rem;font-weight:700;"></div>
+      <div id="fc-counter" style="font-size:.72rem;color:var(--muted);margin-top:7px;">۱ از ۱</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="fc-next">بعدی ➡</button>
+      <button class="btn btn-success" id="fc-mastered">مسلط شدم ✓</button>
+    </div>
+  </div>
+</div>
+
+<div class="undo-toast" id="undo-toast"><span id="undo-msg">انجام شد</span><button id="undo-btn">بازگردانی</button></div>
+<div class="toast" id="toast"></div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>امروز</span></button>
+  <button class="nav-btn" data-view="plan"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>برنامه</span></button>
+  <button class="nav-btn" data-view="quran"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>قرآن</span></button>
+  <button class="nav-btn" data-view="study"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg><span>مطالعه</span></button>
+  <button class="nav-btn" data-view="more"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>بیشتر</span></button>
+</nav>
+
+<script>
+const DAYS=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+const SCHOOL={
+  "شنبه":[["ریاضی","ربیعی",1],["هنر","صفایی",0],["علوم","رسولیان",1]],
+  "یکشنبه":[["ادبیات","قنایی",1],["ورزش","عباسیان",0],["قرآن","معنویان",0]],
+  "دوشنبه":[["مطالعات/علوم","خلیق/رسولیان",1],["ریاضی","ربیعی",1],["مطالعات","خلیق",1]],
+  "سه‌شنبه":[["آمادگی دفاعی","فیاضی",0],["فناوری","عسکری‌پور",0],["املا-انشا","قنایی",1]],
+  "چهارشنبه":[["عربی","بهتری",1],["زبان","سادات",1],["پیام","آسیابان‌زاده",0]],
+  "پنجشنبه":[], "جمعه":[]
+};
+const MOTIVATIONS=[
+  "هر تستی که امروز می‌زنی، یک آجر از ساختمان قبولی تو در تیزهوشانه!",
+  "با قرآن و آرامش شروع کن؛ ذهن آروم، ریاضی و فیزیک رو سریع‌تر حل می‌کنه.",
+  "اشتباه توی تست یعنی یه قدم جلوتر از دیروز؛ توی دفتر اشتباهات ثبتش کن و رد شو!",
+  "زنجیر استریکت رو امروز پاره نکن؛ حتی ۱۵ دقیقه مطالعه هم حساب می‌شه!",
+  "دبیرهای خوبی مثل ربیعی و رسولیان داری؛ فقط کافیه خودت هم پای کار باشی.",
+  "نمره ۲۰ مدرسه + تسلط روی تست‌های تیزهوشان = قبولی تضمینی!",
+  "فیزیک با حل مسئله جا می‌افته، نه با نگاه کردن به جزوه. امروز ۱۰ تست بزن!",
+  "هوش تحلیلی با تمرین روزانه مثل عضله قوی می‌شه؛ ۲۰ دقیقه تمرین بیشتر از هیچیه!",
+  "تا اردیبهشت فرصت داری قهرمان بشی؛ هر روز کوچیک شروع کن، ولی پیوسته باش.",
+  "خسته شدی؟ یه نفس عمیق، کمی آب، یه تایمر ۲۵ دقیقه‌ای و دوباره ادامه بده!",
+  "مهم نیست چقدر سنگینه، مهم اینه که هر روز حتی شده یه تسک رو تیک بزنی.",
+  "قرآن خوندن امروزت، آرامش فردای امتحانت رو می‌سازه. حداقل ۶۰ دقیقه رو دریغ نکن.",
+  "تو مدرسه امید هستی و کلاس تیزهوشان میری؛ پس از خیلی‌ها جلوتری. قدرش رو بدون!",
+  "درصد آزمون شبیه‌سازت پایین بود؟ عالیه! الان دقیقاً می‌دونی کجا رو قوی‌تر کنی.",
+  "برنامه‌ریزی خوب یعنی وقتی خسته‌ای هم بدونی قدم بعدی چیه.",
+  "ریاضی و فیزیک با تکرار جواب می‌دن؛ ۴۸ ساعت بعد از هر کلاس تست بزن تا فراموش نکنی.",
+  "امروز رو با یک هدف کوچیک شروع کن و بذار موفقیت‌های کوچیک پشت هم ردیف بشن.",
+  "خودت رو با دیروزت مقایسه کن، نه با بقیه. هر روز یک درصد بهتر کافیه!",
+  "یادت باشه تو برای آینده‌ت می‌جنگی؛ این چند ماه تلاش، سال‌ها نتیجه‌ش رو می‌بینی.",
+  "پومودورو ۵۰ دقیقه‌ای، موبایل خاموش، یه درس مشخص؛ همین فرمول سادست!",
+  "اگر امروز فقط یک تسک سخت رو انجام بدی، برنده امروز تویی.",
+  "درسی که امروز برات سخته، فردا نقطه قوتت می‌شه؛ تسلیمش نشو.",
+  "با وضو، با آرامش، با توکل؛ شروع کن و بذار کارها خودشون راه بیفتن.",
+  "به خودت ایمان داشته باش؛ تو از پس این حجم درس و تیزهوشان برمیای!",
+  "هر صفحه قرآنی که می‌خونی، نور و تمرکز به ذهنت اضافه می‌کنه.",
+  "تو کلاس‌های تیزهوشان فعال باش؛ سؤال بپرس و جزوه رو همون شب مرور کن.",
+  "استراحت هم بخشی از مطالعه‌ست؛ بعد از هر تمرکز طولانی، ۱۰ دقیقه ذهن رو آزاد کن.",
+  "امروز بهترین روز برای شروعِ دوباره‌ست، حتی اگه دیروز خوب پیش نرفت.",
+  "تیزهوشان جای آدم‌های بی‌نقص نیست؛ جای آدم‌های پیوسته‌ست. پیوسته باش!",
+  "پیشرفتت رو جشن بگیر؛ هر تسک تیک‌خورده و هر دقیقه قرآن، ارزشمنده!"
+];
+const PROMISES=[
+  "🎯 عهد امروز: حداقل ۶۰ دقیقه قرآن + تسک‌های اصلی مدرسه",
+  "🎯 عهد امروز: ۱۰ تست ریاضی یا فیزیک + مرور جزوه کلاس",
+  "🎯 عهد امروز: ۱ جلسه تمرکز ۵۰ دقیقه‌ای بدون گوشی + ۳۰ دقیقه قرآن",
+  "🎯 عهد امروز: مرور دفتر اشتباهات + یک مبحث جدید از چک‌لیست",
+  "🎯 عهد امروز: استریک امروز رو حفظ کن؛ حتی با ۲۵ دقیقه تمرکز",
+  "🎯 عهد امروز: کلاس تیزهوشان رو همون شب خلاصه‌نویسی کن و تست بزن"
+];
+const SOS_MESSAGES=[
+  "🆘 گوشی رو بذار کنار! فقط ۱۵ دقیقه قرآن یا ۲۵ دقیقه تمرکز. بعدش هر تصمیمی خواستی بگیر!",
+  "🆘 الان حس تنبلی طبیعیه، ولی قهرمان‌ها هم همین حس رو دارن و باز شروع می‌کنن. فقط یه قدم کوچیک!",
+  "🆘 رقبات دارن تلاش می‌کنن؛ تو هم الان یه تایمر ۱۰ دقیقه‌ای بزن و شروع کن!",
+  "🆘 به چرایی‌ات فکر کن؛ برای هدفی که داری، فقط همین ۲۵ دقیقه رو بجنگ!"
+];
+const LEVELS=[{min:0,title:"تازه‌کار"},{min:100,title:"تلاشگر"},{min:250,title:"کوشا"},{min:500,title:"نخبه"},{min:1000,title:"قهرمان تیزهوشان"}];
+const SYLLABUS={
+  "ریاضی":["فصل ۱: مجموعه‌ها، الگوها و استدلال","فصل ۲: عددهای حقیقی و گویا/اصم","فصل ۳: استدلال و اثبات در هندسه","فصل ۴: توان و ریشه","فصل ۵: عبارت‌های جبری و اتحادها","فصل ۶: خط و معادله‌های خطی","فصل ۷: عبارت‌های گویا و معادله","فصل ۸: حجم و مساحت","فصل ۹: دوران، تشابه و تالس/فیثاغورس"],
+  "علوم/فیزیک":["فیزیک: حرکت و سرعت","فیزیک: نیرو، نیوتن و فشار","فیزیک: الکتریسیته و قانون اهم","شیمی: ساختار اتم و جدول تناوبی","شیمی: واکنش‌ها و اسید/باز","زیست: تنظیم عصبی و هورمونی","زیست: تولیدمثل و ژنتیک","زمین: پوسته و هوازدگی"],
+  "هوش":["منطق و استدلال ریاضی","الگوهای عددی و هندسی","هوش تصویری: چرخش و تقارن","هوش کلامی: درک متن","مدیریت زمان تست"],
+  "ادبیات":["آرایه‌های ادبی","دستور زبان و نقش‌ها","واژگان، املا و درک مطلب","تاریخ ادبیات"],
+  "عربی/زبان":["عربی: فعل ماضی، مضارع و امر","عربی: ترجمه و درک مطلب","زبان: زمان‌ها","زبان: واژگان و کلوز تست"]
+};
+const DEFAULTS={physics:"یکشنبه",iq:"سه‌شنبه",math:"پنجشنبه",quranGoal:90,theme:"light",autoTheme:false,xp:0,examDate:"2026-05-20",customTasks:{},vision:"",unlockedBadges:[],missionsDate:"",missionsDone:{quran:false,focus:false,tasks:false},missionRewardGiven:false,geminiKey:"",lastBackup:"",events:[]};
+
+let state=load("g9_state",{...DEFAULTS});
+let doneTasks=load("g9_done",{});
+let quranLog=load("g9_quran",{});
+let quranPages=load("g9_qpages",{});
+let studyLog=load("g9_study",{});
+let errors=load("g9_errors",[]);
+let exams=load("g9_exams",[]);
+let masteredSyllabus=load("g9_syllabus",{});
+let dateOverrides=load("g9_overrides",{});
+let taskNotes=load("g9_notes",{});
+let aiHistory=load("g9_ai_history",[]);
+
+let selectedDayIdx=todayDayIdx();
+let selectedSyllabusSub="ریاضی";
+let currentMotIndex=0;
+let currentHubQuote=Math.floor(Math.random()*MOTIVATIONS.length);
+let planSearch="";
+let smartPlanItems=[];
+
+function load(k,fb){try{return JSON.parse(localStorage.getItem(k))??fb}catch{return fb}}
+function saveAll(){
+  localStorage.setItem("g9_state",JSON.stringify(state));
+  localStorage.setItem("g9_done",JSON.stringify(doneTasks));
+  localStorage.setItem("g9_quran",JSON.stringify(quranLog));
+  localStorage.setItem("g9_qpages",JSON.stringify(quranPages));
+  localStorage.setItem("g9_study",JSON.stringify(studyLog));
+  localStorage.setItem("g9_errors",JSON.stringify(errors));
+  localStorage.setItem("g9_exams",JSON.stringify(exams));
+  localStorage.setItem("g9_syllabus",JSON.stringify(masteredSyllabus));
+  localStorage.setItem("g9_overrides",JSON.stringify(dateOverrides));
+  localStorage.setItem("g9_notes",JSON.stringify(taskNotes));
+  localStorage.setItem("g9_ai_history",JSON.stringify(aiHistory.slice(-40)));
+}
+function fa(n){return String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d])}
+function enDigits(s){return String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
+function normalizeFa(s){return enDigits(String(s||"")).replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[أإآ]/g,"ا").replace(/\u200c/g," ").replace(/\s+/g," ").trim()}
+function dateKeyFromOffset(off=0){const d=new Date();d.setDate(d.getDate()+off);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function todayKey(){return dateKeyFromOffset(0)}
+function tomorrowKey(){return dateKeyFromOffset(1)}
+function todayDayIdx(){return (new Date().getDay()+1)%7}
+function dayIdxFromName(name){
+  const n=normalizeFa(name);
+  for(let i=0;i<DAYS.length;i++) if(DAYS[i]===n) return i;
+  if(n.includes("شنبه"))return 0;
+  if(n.includes("یکشنبه")||n.includes("یک شنبه"))return 1;
+  if(n.includes("دوشنبه")||n.includes("دو شنبه"))return 2;
+  if(n.includes("سه شنبه"))return 3;
+  if(n.includes("چهارشنبه")||n.includes("چهار شنبه"))return 4;
+  if(n.includes("پنجشنبه")||n.includes("پنج شنبه"))return 5;
+  if(n.includes("جمعه"))return 6;
+  return -1;
+}
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove("show"),2400);
+}
+function ensureOverride(dateKey){
+  if(!dateOverrides[dateKey]) dateOverrides[dateKey]={cleared:false,hiddenIds:[],extraTasks:[]};
+  if(!Array.isArray(dateOverrides[dateKey].hiddenIds)) dateOverrides[dateKey].hiddenIds=[];
+  if(!Array.isArray(dateOverrides[dateKey].extraTasks)) dateOverrides[dateKey].extraTasks=[];
+  return dateOverrides[dateKey];
+}
+
+/* ===== UNDO ===== */
+const UNDO_KEYS=["g9_state","g9_done","g9_quran","g9_qpages","g9_study","g9_errors","g9_exams","g9_syllabus","g9_overrides","g9_notes"];
+let undoStack=[];
+function snapshot(){const o={};UNDO_KEYS.forEach(k=>o[k]=localStorage.getItem(k));return o}
+function pushUndo(){undoStack.push(snapshot());if(undoStack.length>6)undoStack.shift()}
+function showUndoToast(msg){
+  const el=document.getElementById("undo-toast");
+  document.getElementById("undo-msg").textContent=msg;
+  el.classList.add("show");
+  clearTimeout(el._tm);el._tm=setTimeout(()=>el.classList.remove("show"),6000);
+}
+function performUndo(){
+  const s=undoStack.pop();
+  if(!s){showToast("چیزی برای بازگردانی نیست");return}
+  UNDO_KEYS.forEach(k=>{if(s[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,s[k])});
+  location.reload();
+}
+document.getElementById("undo-btn").addEventListener("click",()=>{
+  document.getElementById("undo-toast").classList.remove("show");
+  performUndo();
+});
+
+/* ===== AUDIO & CONFETTI ===== */
+function playBeep(freq=660,dur=0.5){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator(),g=ctx.createGain();
+    osc.connect(g);g.connect(ctx.destination);
+    osc.type="sine";osc.frequency.value=freq;
+    g.gain.setValueAtTime(0.18,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    osc.start();osc.stop(ctx.currentTime+dur);
+  }catch(e){}
+  if(navigator.vibrate)navigator.vibrate([120,80,120]);
+}
+function playLevelUp(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>playBeep(f,0.25),i*140))}
+function launchConfetti(){
+  const canvas=document.getElementById("confetti-canvas");
+  canvas.style.display="block";canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const ctx=canvas.getContext("2d");
+  const pieces=Array.from({length:90},()=>({x:Math.random()*canvas.width,y:-Math.random()*canvas.height*0.3,r:4+Math.random()*6,color:["#4F46E5","#10B981","#F59E0B","#EC4899","#8B5CF6","#FACC15"][Math.floor(Math.random()*6)],vy:2+Math.random()*3,vx:-1.5+Math.random()*3,rot:Math.random()*Math.PI}));
+  let frames=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.rot+=0.08;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.4);ctx.restore()});
+    frames++;
+    if(frames<115)requestAnimationFrame(draw);else canvas.style.display="none";
+  }
+  draw();
+}
+let noiseCtx=null,noiseNode=null,noiseGain=null,noiseOn=false;
+function toggleWhiteNoise(){
+  if(noiseOn){
+    if(noiseGain)noiseGain.gain.exponentialRampToValueAtTime(0.0001,noiseCtx.currentTime+0.3);
+    setTimeout(()=>{if(noiseNode)try{noiseNode.stop()}catch(e){};noiseNode=null},350);
+    noiseOn=false;document.getElementById("noise-btn").classList.remove("on");showToast("صدای سفید خاموش شد");return;
+  }
+  try{
+    noiseCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const bs=noiseCtx.sampleRate*2,buf=noiseCtx.createBuffer(1,bs,noiseCtx.sampleRate),data=buf.getChannelData(0);
+    let lastOut=0;
+    for(let i=0;i<bs;i++){const w=Math.random()*2-1;data[i]=(lastOut+0.02*w)/1.02;lastOut=data[i];data[i]*=3.5}
+    noiseNode=noiseCtx.createBufferSource();noiseNode.buffer=buf;noiseNode.loop=true;
+    noiseGain=noiseCtx.createGain();noiseGain.gain.value=0.12;
+    noiseNode.connect(noiseGain);noiseGain.connect(noiseCtx.destination);noiseNode.start();
+    noiseOn=true;document.getElementById("noise-btn").classList.add("on");showToast("🎧 صدای سفید روشن شد");
+  }catch(e){showToast("مرورگر صدا را پشتیبانی نمی‌کند")}
+}
+document.getElementById("noise-btn").addEventListener("click",toggleWhiteNoise);
+
+function toJalali(){
+  const now=new Date(),gy=now.getFullYear(),gm=now.getMonth()+1,gd=now.getDate();
+  const g=[0,31,59,90,120,151,181,212,243,273,304,334];
+  let gy2=gm>2?gy+1:gy;
+  let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+g[gm-1];
+  let jy=-1595+33*Math.floor(days/12053);days%=12053;
+  jy+=4*Math.floor(days/1461);days%=1461;
+  if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}
+  const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30);
+  const jd=1+(days<186?days%31:(days-186)%30);
+  const months=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+  return `${fa(jd)} ${months[jm-1]} ${fa(jy)}`;
+}
+function calcStreak(){
+  let s=0;const d=new Date();
+  for(let i=0;i<60;i++){
+    const dt=new Date(d);dt.setDate(d.getDate()-i);
+    const k=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+    const active=(quranLog[k]||0)>0||(studyLog[k]||0)>0;
+    if(active)s++;else if(i>0)break;
+  }
+  return s;
+}
+function getDaysToExam(){
+  const now=new Date();
+  let target=new Date(state.examDate||"2026-05-20");
+  if(isNaN(target.getTime()))target=new Date(now.getFullYear(),4,20);
+  return Math.max(0,Math.ceil((target-now)/86400000));
+}
+function getNextEvent(){
+  const now=new Date();
+  const list=(state.events||[]).map(e=>({...e,days:Math.ceil((new Date(e.date+"T00:00:00")-now)/86400000)})).filter(e=>e.days>=0).sort((a,b)=>a.days-b.days);
+  return list[0]||null;
+}
+function getTitle(xp){let t=LEVELS[0].title;LEVELS.forEach(l=>{if(xp>=l.min)t=l.title});return t}
+function addXP(amount){
+  const oldLvl=Math.floor((state.xp||0)/100);
+  state.xp=(state.xp||0)+amount;
+  const newLvl=Math.floor(state.xp/100);
+  saveAll();updateHeaderUI();
+  if(newLvl>oldLvl){
+    const title=getTitle(state.xp);
+    document.getElementById("levelup-text").textContent=`تبریک! تو حالا «${title}» هستی! (سطح ${fa(newLvl+1)})`;
+    document.getElementById("levelup-modal").classList.add("show");
+    playLevelUp();launchConfetti();
+  }
+  checkBadges();
+}
+function updateHeaderUI(){
+  const xp=state.xp||0,lvl=xp%100,lvlNum=Math.floor(xp/100)+1;
+  document.getElementById("level-badge").textContent=getTitle(xp);
+  document.getElementById("xp-text").textContent=`XP: ${fa(xp)} • سطح ${fa(lvlNum)}`;
+  document.getElementById("xp-fill").style.width=`${lvl}%`;
+  document.getElementById("hero-xp").textContent=fa(xp);
+}
+
+/* ===== BADGES ===== */
+const BADGES=[
+  {id:"first_task",icon:"👣",name:"قدم اول",desc:"اولین تسک رو تیک بزن",check:()=>Object.values(doneTasks).some(Boolean)},
+  {id:"quran_60",icon:"📖",name:"قاری قرآن",desc:"۶۰+ دقیقه قرآن در یک روز",check:()=>(quranLog[todayKey()]||0)>=60},
+  {id:"streak_3",icon:"🔥",name:"آتش پشتکار",desc:"استریک ۳ روزه",check:()=>calcStreak()>=3},
+  {id:"first_error",icon:"📝",name:"شکارچی تست",desc:"ثبت اولین اشتباه",check:()=>errors.length>0},
+  {id:"first_exam",icon:"📊",name:"آزمون‌دهنده",desc:"ثبت اولین درصد آزمون",check:()=>exams.length>0},
+  {id:"focus_50",icon:"⏱️",name:"تمرکز عمیق",desc:"۵۰+ دقیقه تمرکز در یک روز",check:()=>(studyLog[todayKey()]||0)>=50},
+  {id:"xp_250",icon:"⚡",name:"نخبه XP",desc:"رسیدن به ۲۵۰ امتیاز",check:()=>(state.xp||0)>=250},
+  {id:"syllabus_math",icon:"📐",name:"سلطان ریاضی",desc:"تیک زدن همه مباحث ریاضی",check:()=>{const arr=SYLLABUS["ریاضی"]||[];return arr.length>0&&arr.every((_,i)=>masteredSyllabus[`ریاضی_${i}`])}}
+];
+function checkBadges(){
+  let unlocked=state.unlockedBadges||[],changed=false;
+  BADGES.forEach(b=>{if(!unlocked.includes(b.id)&&b.check()){unlocked.push(b.id);changed=true;showToast(`🏅 نشان «${b.name}» باز شد!`);playBeep(880,0.4)}});
+  if(changed){state.unlockedBadges=unlocked;saveAll()}
+  renderBadges();
+}
+function renderBadges(){
+  const unlocked=state.unlockedBadges||[];
+  document.getElementById("badges-count").textContent=`${fa(unlocked.length)} از ${fa(BADGES.length)}`;
+  const grid=document.getElementById("badges-grid");grid.innerHTML="";
+  BADGES.forEach(b=>{
+    const ok=unlocked.includes(b.id);
+    const div=document.createElement("div");div.className="badge-card"+(ok?" unlocked":"");
+    div.innerHTML=`<div class="badge-icon">${ok?b.icon:"🔒"}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+/* ===== TASKS ENGINE ===== */
+function minsFromSub(sub){
+  const m=normalizeFa(sub).match(/(\d+)/);
+  return m?parseInt(m[1],10):60;
+}
+function getBaseTasksForDay(dayName){
+  const list=[];
+  if(dayName===state.physics){
+    list.push({id:`${dayName}-phy-c`,title:"کلاس فیزیک تیزهوشان + خلاصه‌نویسی",sub:"کلاس فوق‌برنامه • ۲ ساعت",type:"tizo",dur:120});
+    list.push({id:`${dayName}-phy-r`,title:"حل ۱۰ تست فیزیک همان مبحث",sub:"مرور ۴۸ ساعت طلایی",type:"tizo",dur:60});
+  }
+  if(dayName===state.iq){
+    list.push({id:`${dayName}-iq-c`,title:"کلاس هوش و استعداد تحلیلی",sub:"کلاس فوق‌برنامه • ۲ ساعت",type:"tizo",dur:120});
+    list.push({id:`${dayName}-iq-r`,title:"تمرین منطق و هوش + مرور علوم",sub:"۴۵ دقیقه تمرین",type:"tizo",dur:45});
+  }
+  if(dayName===state.math){
+    list.push({id:`${dayName}-mth-c`,title:"کلاس ریاضی تیزهوشان",sub:"حل مسئله و تست",type:"tizo",dur:90});
+    list.push({id:`${dayName}-mth-r`,title:"تست ریاضی + جمع‌بندی هفته",sub:"۹۰ دقیقه",type:"tizo",dur:90});
+  }
+  const base={
+    "شنبه":[["حل تمرین ریاضی (ربیعی) + مرور علوم","۹۰ دقیقه"],["تست ریاضی + ۳۰ دقیقه ادبیات (قنایی)","۶۰ دقیقه"]],
+    "یکشنبه":[["مطالعه علوم + جزوه کلاس","۶۰ دقیقه"],["ادبیات و املا (قنایی) + مرور قرآن","۶۰ دقیقه"]],
+    "دوشنبه":[["زبان (سادات) + عربی (بهتری)","۶۰ دقیقه"],["تست ریاضی + مطالعات (خلیق)","۹۰ دقیقه"]],
+    "سه‌شنبه":[["تمرین انشا/املا (قنایی) + زبان","۶۰ دقیقه"],["مرور پیام (آسیابان‌زاده) + عربی","۶۰ دقیقه"]],
+    "چهارشنبه":[["تست ترکیبی علوم/ریاضی + پیام","۹۰ دقیقه"],["مرور عربی و زبان","۶۰ دقیقه"]],
+    "پنجشنبه":[["آزمون آزمایشی یا مرور کامل هفته","۱۸۰ دقیقه"],["جبران عقب‌افتادگی‌ها","۹۰ دقیقه"]],
+    "جمعه":[["آزمون جامع / شبیه‌ساز","۱۲۰ دقیقه"],["مرور دفتر اشتباهات + استراحت","۶۰ دقیقه"]]
+  };
+  base[dayName].forEach((b,i)=>list.push({id:`${dayName}-b-${i}`,title:b[0],sub:b[1],type:"normal",dur:minsFromSub(b[1])}));
+  list.push({id:`${dayName}-quran`,title:"📖 قرائت قرآن (روزی ۱ تا ۲ ساعت)",sub:"برای شروع تایمر لمس کن",type:"quran",dur:60});
+  return list;
+}
+function getTasks(dayName,dateKey){
+  const useOv=dateKey&&dateKey!=="preview";
+  const ov=useOv?dateOverrides[dateKey]:null;
+  let list=[];
+  if(!ov||!ov.cleared){
+    list=getBaseTasksForDay(dayName);
+    if(ov&&ov.hiddenIds.length)list=list.filter(t=>!ov.hiddenIds.includes(t.id));
+  }
+  (state.customTasks?.[dayName]||[]).forEach(c=>list.push({id:c.id,title:c.title,sub:"کار شخصی",type:"custom",dur:45}));
+  if(ov&&ov.extraTasks.length) ov.extraTasks.forEach(c=>list.push({id:c.id,title:c.title,sub:c.sub||"تغییر برنامه این روز",type:c.type||"custom",dur:c.dur||45}));
+  if(ov&&ov.cleared&&list.length===0) list.push({id:`${dateKey}-quran`,title:"📖 قرائت قرآن روزانه",sub:"روز آزاد/تعطیل",type:"quran",dur:60});
+  return list;
+}
+
+/* Flexibility */
+document.getElementById("btn-today-holiday").addEventListener("click",()=>{
+  pushUndo();
+  const ov=ensureOverride(todayKey());
+  ov.cleared=!ov.cleared;
+  saveAll();renderAll();
+  showUndoToast(ov.cleared?"برنامه امروز سبک/تعطیل شد":"برنامه عادی امروز برگشت");
+});
+document.getElementById("btn-swap-days").addEventListener("click",()=>{
+  pushUndo();
+  const k1=todayKey(),k2=tomorrowKey();
+  const ov1=ensureOverride(k1),ov2=ensureOverride(k2);
+  const d1=DAYS[todayDayIdx()],d2=DAYS[(todayDayIdx()+1)%7];
+  const tasks1=getTasks(d1,k1).map(t=>({id:"sw-"+Date.now()+"-"+Math.random(),title:t.title,sub:t.sub,type:t.type,dur:t.dur}));
+  const tasks2=getTasks(d2,k2).map(t=>({id:"sw-"+Date.now()+"-"+Math.random(),title:t.title,sub:t.sub,type:t.type,dur:t.dur}));
+  ov1.cleared=true;ov1.extraTasks=tasks2;ov1.hiddenIds=[];
+  ov2.cleared=true;ov2.extraTasks=tasks1;ov2.hiddenIds=[];
+  saveAll();renderAll();
+  showUndoToast("🔄 برنامه امروز و فردا جابه‌جا شد");
+});
+document.getElementById("btn-move-tizo").addEventListener("click",()=>{
+  const d1=DAYS[todayDayIdx()];
+  const tasks=getTasks(d1,todayKey()).filter(t=>t.type==="tizo");
+  if(!tasks.length)return showToast("امروز کلاس تیزهوشان نداری!");
+  moveTasksToTomorrow(tasks);
+});
+function moveTasksToTomorrow(tasks){
+  pushUndo();
+  const k1=todayKey(),k2=tomorrowKey();
+  const ov1=ensureOverride(k1),ov2=ensureOverride(k2);
+  tasks.forEach(t=>{
+    if(!ov1.hiddenIds.includes(t.id)) ov1.hiddenIds.push(t.id);
+    if(!ov2.extraTasks.some(x=>x.title===t.title)){
+      ov2.extraTasks.push({id:"mv-"+Date.now()+"-"+Math.floor(Math.random()*999),title:t.title,sub:"منتقل‌شده از دیروز",type:t.type,dur:t.dur||45});
+    }
+  });
+  saveAll();renderAll();
+  showUndoToast(`⏩ ${fa(tasks.length)} تسک به فردا منتقل شد`);
+}
+function hideTaskForDate(dateKey,task){
+  pushUndo();
+  const ov=ensureOverride(dateKey);
+  if(task.type==="custom"&&!ov.extraTasks.some(x=>x.id===task.id)){
+    const dayName=DAYS[selectedDayIdx];
+    state.customTasks[dayName]=(state.customTasks[dayName]||[]).filter(x=>x.id!==task.id);
+  } else if(ov.extraTasks.some(x=>x.id===task.id)){
+    ov.extraTasks=ov.extraTasks.filter(x=>x.id!==task.id);
+  } else {
+    if(!ov.hiddenIds.includes(task.id)) ov.hiddenIds.push(task.id);
+  }
+  saveAll();renderAll();
+  showUndoToast("تسک برای این روز حذف شد");
+}
+function editTaskPrompt(dateKey,task){
+  const nv=prompt("ویرایش عنوان تسک:",task.title);
+  if(!nv||!nv.trim())return;
+  pushUndo();
+  const ov=ensureOverride(dateKey);
+  const dayName=DAYS[selectedDayIdx];
+  if(task.type==="custom"&&!ov.extraTasks.some(x=>x.id===task.id)){
+    const f=(state.customTasks[dayName]||[]).find(x=>x.id===task.id);
+    if(f)f.title=nv.trim();
+  } else if(ov.extraTasks.some(x=>x.id===task.id)){
+    const f=ov.extraTasks.find(x=>x.id===task.id);
+    if(f)f.title=nv.trim();
+  } else {
+    if(!ov.hiddenIds.includes(task.id)) ov.hiddenIds.push(task.id);
+    ov.extraTasks.push({id:"ed-"+Date.now(),title:nv.trim(),sub:"ویرایش‌شده",type:task.type,dur:task.dur||45});
+  }
+  saveAll();renderAll();showToast("✏️ تسک ویرایش شد");
+}
+function noteTaskPrompt(task){
+  const cur=taskNotes[task.id]||"";
+  const nv=prompt("یادداشت برای این تسک:",cur);
+  if(nv===null)return;
+  pushUndo();
+  if(nv.trim())taskNotes[task.id]=nv.trim(); else delete taskNotes[task.id];
+  saveAll();renderAll();showToast("📝 یادداشت ذخیره شد");
+}
+
+function renderTaskHTML(containerEl,dayName,dateKey,compact=false){
+  containerEl.innerHTML="";
+  let tasks=getTasks(dayName,dateKey);
+  if(planSearch&&!compact) tasks=tasks.filter(t=>normalizeFa(t.title).includes(normalizeFa(planSearch)));
+  let doneCount=0,remainingMin=0;
+  tasks.forEach(t=>{
+    const key=`${todayKey()}_${t.id}`;
+    const isDone=!!doneTasks[key];
+    if(isDone)doneCount++; else remainingMin+=(t.dur||45);
+    const note=taskNotes[t.id];
+    const div=document.createElement("div");
+    div.className=`task-item ${t.type} ${isDone?"done":""}`;
+    div.innerHTML=`
+      <div class="task-main">
+        <div class="check-circle">${isDone?'✓':''}</div>
+        <div style="flex:1;min-width:0">
+          <div class="task-text">${t.title}</div>
+          ${compact?'':`<div class="task-sub">${t.sub||""}${t.dur?" • "+fa(t.dur)+" دقیقه":""}</div>`}
+          ${note?`<div class="task-sub" style="color:var(--primary)">📝 ${note}</div>`:""}
+        </div>
+      </div>
+      <div class="task-actions">
+        <button class="t-act" data-act="edit">✏️</button>
+        <button class="t-act" data-act="note">📝</button>
+        <button class="t-act" data-act="move">⏩</button>
+        <button class="t-act del" data-act="del">✕</button>
+      </div>`;
+    div.querySelector(".task-main").addEventListener("click",()=>{
+      if(t.type==="quran"&&!isDone){switchView("quran");return}
+      doneTasks[key]=!doneTasks[key];
+      if(doneTasks[key]){addXP(10);showToast("آفرین! +۱۰ XP ✅");}
+      saveAll();renderAll();
+    });
+    div.querySelector('[data-act="edit"]').addEventListener("click",(e)=>{e.stopPropagation();editTaskPrompt(dateKey,t)});
+    div.querySelector('[data-act="note"]').addEventListener("click",(e)=>{e.stopPropagation();noteTaskPrompt(t)});
+    div.querySelector('[data-act="move"]').addEventListener("click",(e)=>{e.stopPropagation();moveTasksToTomorrow([t])});
+    div.querySelector('[data-act="del"]').addEventListener("click",(e)=>{e.stopPropagation();hideTaskForDate(dateKey,t)});
+    containerEl.appendChild(div);
+  });
+  return {doneCount,total:tasks.length,remainingMin};
+}
+
+/* ===== MISSIONS ===== */
+function getTodayTasksDoneCount(){
+  const dayName=DAYS[todayDayIdx()];
+  const tasks=getTasks(dayName,todayKey());
+  let d=0;tasks.forEach(t=>{if(doneTasks[`${todayKey()}_${t.id}`])d++});
+  return d;
+}
+function syncMissions(){
+  const today=todayKey();
+  if(state.missionsDate!==today){
+    state.missionsDate=today;
+    state.missionsDone={quran:false,focus:false,tasks:false};
+    state.missionRewardGiven=false;
+    saveAll();
+  }
+  const qDone=(quranLog[today]||0)>=30;
+  const fDone=(studyLog[today]||0)>=25;
+  const tDone=getTodayTasksDoneCount()>=2;
+  state.missionsDone={quran:qDone,focus:fDone,tasks:tDone};
+  saveAll();
+  const count=[qDone,fDone,tDone].filter(Boolean).length;
+  document.getElementById("missions-status").textContent=`${fa(count)} از ۳`;
+  document.getElementById("missions-container").innerHTML=`
+    <div class="mission-item ${qDone?"done":""}"><div class="mission-dot">${qDone?"✓":""}</div><div>📖 حداقل ۳۰ دقیقه قرآن امروز</div></div>
+    <div class="mission-item ${fDone?"done":""}"><div class="mission-dot">${fDone?"✓":""}</div><div>⏱️ حداقل ۲۵ دقیقه تمرکز بدون گوشی</div></div>
+    <div class="mission-item ${tDone?"done":""}"><div class="mission-dot">${tDone?"✓":""}</div><div>🚀 تیک زدن حداقل ۲ تسک امروز</div></div>`;
+  if(count===3&&!state.missionRewardGiven){
+    state.missionRewardGiven=true;saveAll();
+    addXP(50);launchConfetti();showToast("🎉 هر ۳ مأموریت انجام شد! +۵۰ XP");
+  }
+}
+
+/* ===== COACH ===== */
+function renderCoach(){
+  const hour=new Date().getHours();
+  const qToday=quranLog[todayKey()]||0,goal=state.quranGoal||90;
+  const streak=calcStreak(),sToday=studyLog[todayKey()]||0;
+  const ov=dateOverrides[todayKey()];
+  let msg=hour<12?"صبح بخیر قهرمان! ☀️ بهترین زمان برای شروع یه روز عالیه.":
+          hour<17?"ظهر بخیر! 🌤️ بعد از مدرسه امید، یه استراحت کوتاه کن و بعدش تایمر قرآن یا تمرکز رو روشن کن.":
+          "عصر بخیر! 🌙 حالا وقت طلایی مطالعه و تست‌زدنه.";
+  if(ov&&ov.cleared) msg+=" 🏖️ امروز رو سبک/تعطیل کردی؛ مراقب باش استریکت نخوابه.";
+  if(streak>=3) msg+=` 🔥 فوق‌العاده! ${fa(streak)} روزه پیوسته‌ای!`;
+  if(qToday<30) msg+=" 📖 امروز هنوز قرآن کم خوندی؛ یه جلسه ۳۰ دقیقه‌ای بذار.";
+  else if(qToday<goal) msg+=` 📖 تا هدف قرآن امروز ${fa(goal-qToday)} دقیقه مونده.`;
+  else msg+=" 📖 آفرین! هدف قرآن امروزت کامل شده!";
+  if(sToday===0) msg+=" ⏱️ امروز هنوز تمرکز نداشتی؛ همین الان ۲۵ دقیقه شروع کن!";
+  const ev=getNextEvent();
+  if(ev&&ev.days<=45) msg+=` 📅 ${ev.title} تا ${fa(ev.days)} روز دیگه!`;
+  if(state.vision&&state.vision.trim()) msg+=` 💡 چرایی تو: «${state.vision.trim().slice(0,55)}»`;
+  document.getElementById("coach-text").textContent=msg;
+}
+function renderOverrideBanner(){
+  const wrap=document.getElementById("override-banner-wrap");
+  const ov=dateOverrides[todayKey()];
+  if(!ov||(!ov.cleared&&(!ov.extraTasks||!ov.extraTasks.length))){wrap.innerHTML="";return}
+  let txt="";
+  if(ov.cleared) txt="🏖️ برنامه عادی امروز غیرفعال/تعطیل شده است.";
+  if(ov.extraTasks&&ov.extraTasks.length) txt+=` (${fa(ov.extraTasks.length)} کار اضافه/منتقل‌شده)`;
+  wrap.innerHTML=`<div class="override-banner"><span>${txt}</span><button class="btn btn-soft btn-sm" onclick="resetTodayOverride()">بازگردانی عادی</button></div>`;
+}
+function resetTodayOverride(){
+  pushUndo();
+  delete dateOverrides[todayKey()];
+  saveAll();renderAll();showUndoToast("برنامه عادی امروز برگشت");
+}
+
+/* ===== MOTIVATION MODAL ===== */
+function pickDailyIndex(){const d=new Date(),start=new Date(d.getFullYear(),0,0);return Math.floor((d-start)/86400000)%MOTIVATIONS.length}
+function openMotivationModal(forceRandom=false,isSOS=false){
+  const modal=document.getElementById("motivation-modal");
+  const sosBox=document.getElementById("sos-actions");
+  if(isSOS){
+    currentMotIndex=Math.floor(Math.random()*SOS_MESSAGES.length);
+    document.getElementById("mot-quote").textContent=SOS_MESSAGES[currentMotIndex];
+    document.getElementById("mot-promise").textContent="🆘 فقط ۱۵ دقیقه قرآن یا ۲۵ دقیقه تمرکز! بقیه‌ش خودش میاد.";
+    document.getElementById("mot-date-badge").textContent="🆘 نجات فوری از تنبلی";
+    sosBox.hidden=false;document.getElementById("mot-next-btn").textContent="🔄 پیام فوری بعدی";
+  } else {
+    if(forceRandom)currentMotIndex=Math.floor(Math.random()*MOTIVATIONS.length);
+    else if(currentMotIndex===0)currentMotIndex=pickDailyIndex();
+    document.getElementById("mot-quote").textContent=MOTIVATIONS[currentMotIndex];
+    document.getElementById("mot-promise").textContent=PROMISES[currentMotIndex%PROMISES.length];
+    document.getElementById("mot-date-badge").textContent=`✨ ${DAYS[todayDayIdx()]} • ${toJalali()}`;
+    sosBox.hidden=true;document.getElementById("mot-next-btn").textContent="🔄 جمله بعدی";
+  }
+  document.getElementById("mot-streak").textContent=fa(calcStreak());
+  document.getElementById("mot-title").textContent=getTitle(state.xp||0);
+  document.getElementById("mot-days").textContent=fa(getDaysToExam());
+  modal.classList.add("show");
+}
+document.getElementById("open-motivation-btn").addEventListener("click",()=>openMotivationModal(true,false));
+document.getElementById("open-sos-btn").addEventListener("click",()=>openMotivationModal(false,true));
+document.getElementById("close-motivation").addEventListener("click",()=>{
+  document.getElementById("motivation-modal").classList.remove("show");
+  localStorage.setItem("g9_last_mot_date",todayKey());
+});
+document.getElementById("mot-next-btn").addEventListener("click",()=>{
+  openMotivationModal(true,!document.getElementById("sos-actions").hidden);
+});
+document.getElementById("mot-go-btn").addEventListener("click",()=>{
+  document.getElementById("motivation-modal").classList.remove("show");
+  localStorage.setItem("g9_last_mot_date",todayKey());
+  playBeep(700,0.4);launchConfetti();showToast("🚀 بزن بریم! امروز روز توئه");
+});
+document.getElementById("sos-quran-btn").addEventListener("click",()=>{
+  document.getElementById("motivation-modal").classList.remove("show");
+  quranLog[todayKey()]=(quranLog[todayKey()]||0)+15;
+  addXP(15);saveAll();renderAll();switchView("quran");launchConfetti();showToast("✅ ۱۵ دقیقه قرآن ثبت شد!");
+});
+document.getElementById("sos-focus-btn").addEventListener("click",()=>{
+  document.getElementById("motivation-modal").classList.remove("show");
+  switchView("study");document.getElementById("p-start").click();
+});
+document.getElementById("close-levelup").addEventListener("click",()=>document.getElementById("levelup-modal").classList.remove("show"));
+function checkDailyMotivation(){
+  const last=localStorage.getItem("g9_last_mot_date");
+  if(last!==todayKey()){currentMotIndex=pickDailyIndex();setTimeout(()=>openMotivationModal(false,false),350)}
+}
+
+/* ===== HEADER / DAYS / HOME ===== */
+function updateHeaderAndCountdown(){
+  document.getElementById("date-sub").textContent=`امروز ${DAYS[todayDayIdx()]} • ${toJalali()}`;
+  updateHeaderUI();
+  document.getElementById("hero-streak").textContent=fa(calcStreak());
+  document.getElementById("hero-countdown").textContent=fa(getDaysToExam());
+  document.getElementById("hero-day-title").textContent=`برنامه امروز (${DAYS[todayDayIdx()]})`;
+  document.getElementById("hero-quote").textContent=MOTIVATIONS[pickDailyIndex()];
+}
+function renderDaysPicker(){
+  const el=document.getElementById("days-picker");el.innerHTML="";
+  DAYS.forEach((d,idx)=>{
+    const btn=document.createElement("button");
+    const hasMod=dateOverrides[todayKey()]&&idx===todayDayIdx()&&dateOverrides[todayKey()].cleared;
+    btn.className="day-pill"+(idx===selectedDayIdx?" active":"");
+    btn.innerHTML=`${d}${idx===todayDayIdx()?'<span class="today-dot"></span>':''}${hasMod?'<span class="mod-dot"></span>':''}`;
+    btn.addEventListener("click",()=>{selectedDayIdx=idx;renderDaysPicker();renderDaySchedule()});
+    el.appendChild(btn);
+  });
+}
+function renderDaySchedule(){
+  const dayName=DAYS[selectedDayIdx];
+  const isToday=selectedDayIdx===todayDayIdx();
+  document.getElementById("selected-day-title").textContent=isToday?`برنامه امروز (${dayName})`:`برنامه ${dayName}`;
+  const subEl=document.getElementById("school-subjects");subEl.innerHTML="";
+  const subs=SCHOOL[dayName]||[];
+  if(!subs.length){subEl.innerHTML=`<span class="subject-chip">تعطیل — فرصت طلایی مطالعه 🎯</span>`}
+  else {subs.forEach(([name,teacher,isKey])=>{const chip=document.createElement("div");chip.className="subject-chip"+(isKey?" key":"");chip.innerHTML=`${name} <small>${teacher}</small>`;subEl.appendChild(chip)})}
+  const dateKey=isToday?todayKey():"preview";
+  const {doneCount,total}=renderTaskHTML(document.getElementById("tasks-container"),dayName,dateKey,false);
+  const pct=total?Math.round(doneCount/total*100):0;
+  document.getElementById("day-progress-badge").textContent=`${fa(pct)}٪`;
+  document.getElementById("day-progress-bar").style.width=`${pct}%`;
+  document.getElementById("tizo-summary").textContent=`فیزیک: ${state.physics} • هوش: ${state.iq} • ریاضی: ${state.math}`;
+}
+function renderHome(){
+  const dayName=DAYS[todayDayIdx()];
+  const {doneCount,total,remainingMin}=renderTaskHTML(document.getElementById("home-tasks-container"),dayName,todayKey(),true);
+  const pct=total?Math.round(doneCount/total*100):0;
+  document.getElementById("home-today-pct").textContent=`${fa(pct)}٪`;
+  document.getElementById("planned-badge").textContent=`باقی‌مانده: ${fa(remainingMin)} د`;
+  const qToday=quranLog[todayKey()]||0,goal=state.quranGoal||90;
+  document.getElementById("home-quran-min").textContent=`${fa(qToday)} د`;
+  document.getElementById("home-quran-bar").style.width=`${Math.min(100,Math.round(qToday/goal*100))}%`;
+  document.getElementById("home-quran-desc").textContent=`امروز ${fa(qToday)} از ${fa(goal)} دقیقه مطالعه شده`;
+  document.getElementById("home-study-min").textContent=`${fa(studyLog[todayKey()]||0)} د`;
+  renderOverrideBanner();syncMissions();renderCoach();renderPTaskOptions();
+}
+function renderSyllabus(){
+  const listEl=document.getElementById("syllabus-list");listEl.innerHTML="";
+  const topics=SYLLABUS[selectedSyllabusSub]||[];let done=0;
+  topics.forEach((t,idx)=>{
+    const key=`${selectedSyllabusSub}_${idx}`;
+    const isDone=!!masteredSyllabus[key];if(isDone)done++;
+    const div=document.createElement("div");div.className="check-item"+(isDone?" done":"");
+    div.innerHTML=`<div class="check-circle">${isDone?'✓':''}</div><span>${t}</span>`;
+    div.addEventListener("click",()=>{masteredSyllabus[key]=!masteredSyllabus[key];saveAll();renderSyllabus();if(masteredSyllabus[key]){addXP(15);showToast("مبحث مسلط شد! +۱۵ XP")}});
+    listEl.appendChild(div);
+  });
+  const pct=topics.length?Math.round(done/topics.length*100):0;
+  document.getElementById("syllabus-pct").textContent=`${fa(pct)}٪`;
+}
+
+/* ===== QURAN TIMER ===== */
+let qTimer={duration:60,remain:3600,running:false,endAt:0,iv:null};
+function saveQTimerState(){localStorage.setItem("g9_qtimer",JSON.stringify({duration:qTimer.duration,remain:qTimer.remain,running:qTimer.running,endAt:qTimer.endAt}))}
+function loadQTimerState(){
+  const s=load("g9_qtimer",null);if(!s)return;
+  if(qTimer.iv){clearInterval(qTimer.iv);qTimer.iv=null}
+  qTimer.duration=s.duration||60;qTimer.running=!!s.running;qTimer.endAt=s.endAt||0;
+  document.querySelectorAll("#q-presets .pill-btn").forEach(b=>{b.classList.toggle("active",+b.dataset.min===qTimer.duration);b.classList.toggle("q-active",+b.dataset.min===qTimer.duration)});
+  if(qTimer.running){
+    const rem=Math.round((qTimer.endAt-Date.now())/1000);
+    if(rem>0){qTimer.remain=rem;document.getElementById("q-start").textContent="⏸ توقف موقت";document.getElementById("q-status-text").textContent="در حال قرائت... 📖";qTimer.iv=setInterval(qTimerTick,1000)}
+    else {qTimer.running=false;qTimer.remain=qTimer.duration*60}
+  } else qTimer.remain=s.remain||(qTimer.duration*60);
+  updateQuranRing();
+}
+function updateQuranRing(){
+  const m=Math.floor(qTimer.remain/60),s=qTimer.remain%60;
+  document.getElementById("q-display").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  const total=qTimer.duration*60,circ=2*Math.PI*96,prog=total?(total-qTimer.remain)/total:0;
+  document.getElementById("q-ring").style.strokeDashoffset=circ*(1-prog);
+}
+function qTimerTick(){
+  const rem=Math.round((qTimer.endAt-Date.now())/1000);
+  if(rem<=0){
+    clearInterval(qTimer.iv);qTimer.iv=null;qTimer.running=false;
+    const k=todayKey();quranLog[k]=(quranLog[k]||0)+qTimer.duration;
+    addXP(20);saveAll();saveQTimerState();
+    qTimer.remain=qTimer.duration*60;
+    document.getElementById("q-start").textContent="▶ شروع قرائت";
+    document.getElementById("q-status-text").textContent="جلسه ثبت شد 🎉";
+    updateQuranRing();renderQuran();renderHome();
+    playBeep(700,0.6);launchConfetti();
+    showToast(`🎉 ${fa(qTimer.duration)} دقیقه قرآن ثبت شد +۲۰ XP`);
+  } else {qTimer.remain=rem;updateQuranRing()}
+}
+function renderQuran(){
+  const today=quranLog[todayKey()]||0,pages=quranPages[todayKey()]||0,goal=state.quranGoal||90;
+  document.getElementById("q-today-str").textContent=fa(today);
+  document.getElementById("q-pages-today").textContent=fa(pages);
+  document.getElementById("q-today-val").textContent=`${fa(today)} د`;
+  document.getElementById("q-today-bar").style.width=`${Math.min(100,Math.round(today/goal*100))}%`;
+  let weekSum=0,totalAll=0;Object.values(quranLog).forEach(v=>totalAll+=v);
+  const listEl=document.getElementById("q-week-list");listEl.innerHTML="";
+  const names=["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    const v=quranLog[k]||0;weekSum+=v;
+    const row=document.createElement("div");row.className="chart-row";
+    row.innerHTML=`<div class="chart-day">${i===0?"امروز":names[d.getDay()]}</div><div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${Math.min(100,Math.round(v/120*100))}%"></div></div><div class="chart-val">${fa(v)} د</div>`;
+    listEl.appendChild(row);
+  }
+  document.getElementById("q-week-val").textContent=`${fa(weekSum)} د`;
+  document.getElementById("q-week-bar").style.width=`${Math.min(100,Math.round(weekSum/(goal*7)*100))}%`;
+  document.getElementById("q-total-badge").textContent=`کل: ${fa(totalAll)} دقیقه`;
+}
+document.querySelectorAll("#q-presets .pill-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    if(qTimer.running)return showToast("اول تایمر رو متوقف کن");
+    document.querySelectorAll("#q-presets .pill-btn").forEach(b=>b.classList.remove("active","q-active"));
+    btn.classList.add("active","q-active");
+    qTimer.duration=+btn.dataset.min;qTimer.remain=qTimer.duration*60;
+    document.getElementById("q-status-text").textContent="آماده شروع";
+    updateQuranRing();saveQTimerState();
+  });
+});
+document.getElementById("q-start").addEventListener("click",()=>{
+  if(qTimer.running){
+    clearInterval(qTimer.iv);qTimer.iv=null;qTimer.running=false;
+    qTimer.remain=Math.max(0,Math.round((qTimer.endAt-Date.now())/1000));
+    document.getElementById("q-start").textContent="▶ ادامه قرائت";
+    document.getElementById("q-status-text").textContent="متوقف شد";
+    saveQTimerState();return;
+  }
+  if(qTimer.remain<=0)qTimer.remain=qTimer.duration*60;
+  qTimer.running=true;qTimer.endAt=Date.now()+qTimer.remain*1000;
+  document.getElementById("q-start").textContent="⏸ توقف موقت";
+  document.getElementById("q-status-text").textContent="در حال قرائت... 📖";
+  qTimer.iv=setInterval(qTimerTick,1000);saveQTimerState();
+});
+document.getElementById("q-reset").addEventListener("click",()=>{
+  clearInterval(qTimer.iv);qTimer.iv=null;qTimer.running=false;qTimer.remain=qTimer.duration*60;
+  document.getElementById("q-start").textContent="▶ شروع قرائت";
+  document.getElementById("q-status-text").textContent="آماده شروع";
+  updateQuranRing();saveQTimerState();
+});
+document.getElementById("q-add-15").addEventListener("click",()=>{
+  const k=todayKey();quranLog[k]=(quranLog[k]||0)+15;
+  addXP(15);saveAll();renderQuran();renderHome();
+  if(quranLog[k]>=(state.quranGoal||90))launchConfetti();
+  showToast("✅ ۱۵ دقیقه به قرآن امروز اضافه شد +۱۵ XP");
+});
+document.getElementById("q-add-page").addEventListener("click",()=>{
+  const k=todayKey();quranPages[k]=(quranPages[k]||0)+1;
+  addXP(10);saveAll();renderQuran();showToast("✅ ۱ صفحه/جزء اضافه شد +۱۰ XP");
+});
+
+/* ===== FOCUS TIMER ===== */
+let pTimer={duration:50,remain:3000,running:false,endAt:0,iv:null};
+function savePTimerState(){localStorage.setItem("g9_ptimer",JSON.stringify({duration:pTimer.duration,remain:pTimer.remain,running:pTimer.running,endAt:pTimer.endAt}))}
+function updatePTimer(){
+  const m=Math.floor(pTimer.remain/60),s=pTimer.remain%60;
+  document.getElementById("p-display").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+function renderPTaskOptions(){
+  const sel=document.getElementById("p-task-link");if(!sel)return;
+  const prev=sel.value;
+  sel.innerHTML=`<option value="">— بدون تسک مرتبط —</option>`;
+  const tasks=getTasks(DAYS[todayDayIdx()],todayKey()).filter(t=>!doneTasks[`${todayKey()}_${t.id}`]);
+  tasks.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.title;sel.appendChild(o)});
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+}
+function pTimerTick(){
+  const rem=Math.round((pTimer.endAt-Date.now())/1000);
+  if(rem<=0){
+    clearInterval(pTimer.iv);pTimer.iv=null;pTimer.running=false;
+    const subj=document.getElementById("p-subject").value;
+    const k=todayKey();studyLog[k]=(studyLog[k]||0)+pTimer.duration;
+    addXP(25);
+    const link=document.getElementById("p-task-link").value;
+    let linkedMsg="";
+    if(link){
+      const dk=`${todayKey()}_${link}`;
+      if(!doneTasks[dk]){doneTasks[dk]=true;addXP(10);linkedMsg=" + تسک مرتبط تیک خورد!";}
+    }
+    saveAll();savePTimerState();
+    pTimer.remain=pTimer.duration*60;
+    document.getElementById("p-start").textContent="▶ شروع تمرکز";
+    document.getElementById("p-status").textContent=`جلسه ${subj} ثبت شد 🎉 استراحت کوتاه کن`;
+    updatePTimer();renderHome();playBeep(750,0.6);launchConfetti();
+    showToast(`🎉 ${fa(pTimer.duration)} دقیقه مطالعه ثبت شد +۲۵ XP${linkedMsg}`);
+    renderPTaskOptions();
+  } else {pTimer.remain=rem;updatePTimer()}
+}
+function loadPTimerState(){
+  const s=load("g9_ptimer",null);if(!s)return;
+  if(pTimer.iv){clearInterval(pTimer.iv);pTimer.iv=null}
+  pTimer.duration=s.duration||50;pTimer.running=!!s.running;pTimer.endAt=s.endAt||0;
+  document.querySelectorAll("#p-presets .pill-btn").forEach(b=>b.classList.toggle("active",+b.dataset.min===pTimer.duration));
+  if(pTimer.running){
+    const rem=Math.round((pTimer.endAt-Date.now())/1000);
+    if(rem>0){pTimer.remain=rem;document.getElementById("p-start").textContent="⏸ توقف";document.getElementById("p-status").textContent="در حال تمرکز عمیق...";pTimer.iv=setInterval(pTimerTick,1000)}
+    else {pTimer.running=false;pTimer.remain=pTimer.duration*60}
+  } else pTimer.remain=s.remain||(pTimer.duration*60);
+  updatePTimer();
+}
+document.querySelectorAll("#p-presets .pill-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    if(pTimer.running)return;
+    document.querySelectorAll("#p-presets .pill-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    pTimer.duration=+btn.dataset.min;pTimer.remain=pTimer.duration*60;
+    updatePTimer();savePTimerState();
+  });
+});
+document.getElementById("p-start").addEventListener("click",()=>{
+  if(pTimer.running){
+    clearInterval(pTimer.iv);pTimer.iv=null;pTimer.running=false;
+    pTimer.remain=Math.max(0,Math.round((pTimer.endAt-Date.now())/1000));
+    document.getElementById("p-start").textContent="▶ ادامه تمرکز";
+    document.getElementById("p-status").textContent="متوقف شد";savePTimerState();return;
+  }
+  if(pTimer.remain<=0)pTimer.remain=pTimer.duration*60;
+  pTimer.running=true;pTimer.endAt=Date.now()+pTimer.remain*1000;
+  document.getElementById("p-start").textContent="⏸ توقف";
+  document.getElementById("p-status").textContent="در حال تمرکز عمیق...";
+  pTimer.iv=setInterval(pTimerTick,1000);savePTimerState();
+});
+document.getElementById("p-reset").addEventListener("click",()=>{
+  clearInterval(pTimer.iv);pTimer.iv=null;pTimer.running=false;pTimer.remain=pTimer.duration*60;
+  document.getElementById("p-start").textContent="▶ شروع تمرکز";
+  document.getElementById("p-status").textContent="آماده تمرکز";updatePTimer();savePTimerState();
+});
+
+/* ===== EXAMS & ERRORS ===== */
+function renderExams(){
+  const el=document.getElementById("exam-list");el.innerHTML="";
+  if(!exams.length){document.getElementById("exam-avg-badge").textContent="میانگین: ۰٪";el.innerHTML=`<div style="text-align:center;color:var(--muted);font-size:.79rem;padding:9px;">هنوز آزمونی ثبت نشده.</div>`;return}
+  const avg=Math.round(exams.reduce((a,b)=>a+b.score,0)/exams.length);
+  document.getElementById("exam-avg-badge").textContent=`میانگین: ${fa(avg)}٪`;
+  exams.forEach((e,idx)=>{
+    const div=document.createElement("div");div.className="err-card";
+    div.innerHTML=`<div><div style="font-size:.82rem;font-weight:700">${e.title}</div><div style="font-size:.69rem;color:var(--muted)">${e.date}</div></div><div style="display:flex;align-items:center;gap:7px;"><span class="badge badge-green" style="font-size:.82rem">${fa(e.score)}٪</span><button class="err-del" data-i="${idx}">✕</button></div>`;
+    div.querySelector(".err-del").addEventListener("click",()=>{pushUndo();exams.splice(idx,1);saveAll();renderExams();showUndoToast("آزمون حذف شد")});
+    el.appendChild(div);
+  });
+}
+document.getElementById("exam-add").addEventListener("click",()=>{
+  const title=document.getElementById("exam-title").value.trim()||"آزمون شبیه‌ساز";
+  const score=Number(document.getElementById("exam-score").value);
+  if(isNaN(score)||score<0||score>100)return showToast("درصد رو بین ۰ تا ۱۰۰ وارد کن");
+  exams.unshift({title,score:Math.round(score),date:toJalali()});
+  document.getElementById("exam-title").value="";document.getElementById("exam-score").value="";
+  addXP(20);saveAll();renderExams();showToast("درصد آزمون ثبت شد +۲۰ XP 📊");
+});
+function renderErrors(){
+  const el=document.getElementById("err-list");
+  document.getElementById("err-count-badge").textContent=`${fa(errors.length)} مورد`;
+  if(!errors.length){el.innerHTML=`<div style="text-align:center;color:var(--muted);font-size:.79rem;padding:9px;">هنوز نکته‌ای ثبت نکردی.</div>`;return}
+  el.innerHTML="";
+  errors.forEach((e,idx)=>{
+    const div=document.createElement("div");div.className="err-card";
+    div.innerHTML=`<div><span class="err-tag">${e.subject}</span><div style="font-size:.81rem;font-weight:600;">${e.desc}</div></div><button class="err-del" data-i="${idx}">✕</button>`;
+    div.querySelector(".err-del").addEventListener("click",()=>{pushUndo();errors.splice(idx,1);saveAll();renderErrors();showUndoToast("اشتباه حذف شد")});
+    el.appendChild(div);
+  });
+}
+document.getElementById("err-add").addEventListener("click",()=>{
+  const subj=document.getElementById("err-subject").value;
+  const desc=document.getElementById("err-desc").value.trim();
+  if(!desc)return showToast("نکته رو وارد کن");
+  errors.unshift({subject:subj,desc});
+  document.getElementById("err-desc").value="";
+  addXP(10);saveAll();renderErrors();showToast("به دفتر اشتباهات اضافه شد +۱۰ XP 📝");
+});
+let fcIndex=0;
+document.getElementById("flashcard-mode-btn").addEventListener("click",()=>{
+  if(!errors.length)return showToast("اول چند اشتباه ثبت کن");
+  fcIndex=0;document.getElementById("flashcard-modal").classList.add("show");renderFlashcard();
+});
+document.getElementById("close-flashcard").addEventListener("click",()=>document.getElementById("flashcard-modal").classList.remove("show"));
+function renderFlashcard(){
+  if(!errors.length){document.getElementById("flashcard-modal").classList.remove("show");return}
+  if(fcIndex>=errors.length)fcIndex=0;
+  const e=errors[fcIndex];
+  document.getElementById("fc-subject").textContent=e.subject;
+  document.getElementById("fc-desc").textContent=e.desc;
+  document.getElementById("fc-counter").textContent=`${fa(fcIndex+1)} از ${fa(errors.length)}`;
+}
+document.getElementById("fc-next").addEventListener("click",()=>{fcIndex=(fcIndex+1)%errors.length;renderFlashcard()});
+document.getElementById("fc-mastered").addEventListener("click",()=>{
+  errors.splice(fcIndex,1);addXP(15);saveAll();renderErrors();renderFlashcard();
+  showToast("آفرین! از لیست اشتباهات حذف شد +۱۵ XP");
+});
+
+/* ===== SMART PLAN ===== */
+function mapSubj(s){
+  if(s==="فیزیک"||s==="علوم")return "علوم/فیزیک";
+  if(s.includes("عربی")||s.includes("زبان"))return "عربی/زبان";
+  return s;
+}
+function getWeakSubjects(limit=2){
+  const counts={};
+  errors.forEach(e=>{const s=mapSubj(e.subject||"");if(s)counts[s]=(counts[s]||0)+2});
+  Object.keys(SYLLABUS).forEach(sub=>{
+    const arr=SYLLABUS[sub]||[];
+    const rem=arr.filter((_,i)=>!masteredSyllabus[`${sub}_${i}`]).length;
+    counts[sub]=(counts[sub]||0)+Math.round(rem*0.7);
+  });
+  return Object.entries(counts).filter(([k])=>k).map(([subject,score])=>({subject,score})).sort((a,b)=>b.score-a.score).slice(0,limit);
+}
+function getNextSyllabusTopic(){
+  for(const sub of Object.keys(SYLLABUS)){
+    const arr=SYLLABUS[sub]||[];
+    for(let i=0;i<arr.length;i++){
+      if(!masteredSyllabus[`${sub}_${i}`]) return {subject:sub,topic:arr[i]};
+    }
+  }
+  return null;
+}
+function buildSmartPlan(){
+  const today=todayKey();
+  const q=quranLog[today]||0,s=studyLog[today]||0;
+  const goal=state.quranGoal||90;
+  const suggestions=[];
+  if(q<30) suggestions.push({title:"📖 جلسه قرآن ۳۰ دقیقه",reason:"هنوز امروز قرآن کم خوندی",dur:30});
+  else if(q<goal) suggestions.push({title:`📖 ادامه قرآن تا هدف (${fa(goal-q)} دقیقه)`,reason:"برای رسیدن به هدف امروز",dur:goal-q});
+  if(s<50) suggestions.push({title:"⏱️ یک پومودورو ۵۰ دقیقه‌ای تمرکز",reason:"امروز تمرکز کافی نداشتی",dur:50});
+  getWeakSubjects(2).forEach(w=>{
+    suggestions.push({title:`🎯 ۲۰ تست ${w.subject}`,reason:`در ${w.subject} اشتباه/مباحث باقی‌مونده بیشتری داری`,dur:45});
+  });
+  const nt=getNextSyllabusTopic();
+  if(nt) suggestions.push({title:`📚 مطالعه: ${nt.topic}`,reason:`اولین مبحث تیک‌نخورده ${nt.subject}`,dur:40});
+  if(!suggestions.length) suggestions.push({title:"🎉 مرور سبک ۲۰ دقیقه‌ای اشتباهات",reason:"همه چیز امروز عالیه، فقط مرور کن",dur:20});
+  return suggestions.slice(0,4);
+}
+function renderSmartPlanList(){
+  const list=document.getElementById("smart-plan-list");list.innerHTML="";
+  smartPlanItems.forEach((it,idx)=>{
+    const d=document.createElement("label");d.className="check-item";d.style.cursor="pointer";
+    d.innerHTML=`<input type="checkbox" ${it.checked?"checked":""} style="accent-color:var(--primary);transform:scale(1.15)"><div style="flex:1"><div style="font-weight:700">${it.title}</div><div style="font-size:.7rem;color:var(--muted)">${it.reason} • ${fa(it.dur)} دقیقه</div></div>`;
+    d.querySelector("input").onchange=(e)=>{smartPlanItems[idx].checked=e.target.checked};
+    list.appendChild(d);
+  });
+}
+function openSmartPlanModal(){
+  smartPlanItems=buildSmartPlan().map(x=>({...x,checked:true}));
+  renderSmartPlanList();
+  document.getElementById("smart-plan-modal").classList.add("show");
+}
+document.getElementById("open-smart-plan-btn").addEventListener("click",openSmartPlanModal);
+document.getElementById("smart-plan-refresh").addEventListener("click",()=>{
+  smartPlanItems=buildSmartPlan().map(x=>({...x,checked:true}));renderSmartPlanList();
+});
+document.getElementById("close-smart-plan").addEventListener("click",()=>document.getElementById("smart-plan-modal").classList.remove("show"));
+document.getElementById("smart-plan-add").addEventListener("click",()=>{
+  const chosen=smartPlanItems.filter(x=>x.checked);
+  if(!chosen.length)return showToast("حداقل یکی رو انتخاب کن");
+  pushUndo();
+  const ov=ensureOverride(todayKey());
+  chosen.forEach((it,i)=>{
+    ov.extraTasks.push({id:"sp-"+Date.now()+"-"+i,title:it.title,sub:it.reason+" • "+fa(it.dur)+" دقیقه",type:"custom",dur:it.dur});
+  });
+  saveAll();renderAll();
+  document.getElementById("smart-plan-modal").classList.remove("show");
+  showUndoToast(`✅ ${fa(chosen.length)} کار هوشمند به امروز اضافه شد`);
+});
+
+/* ===== ANALYSIS & EVENTS ===== */
+function renderAnalysis(){
+  const stats=document.getElementById("analysis-stats");
+  const totalQ=Object.values(quranLog).reduce((a,b)=>a+b,0);
+  const totalS=Object.values(studyLog).reduce((a,b)=>a+b,0);
+  const avgExam=exams.length?Math.round(exams.reduce((a,b)=>a+b.score,0)/exams.length):0;
+  stats.innerHTML=`
+    <div class="stat-card"><div class="stat-num green">${fa(totalQ)}</div><div class="stat-label">کل قرآن (د)</div></div>
+    <div class="stat-card"><div class="stat-num amber">${fa(totalS)}</div><div class="stat-label">کل تمرکز (د)</div></div>
+    <div class="stat-card"><div class="stat-num purple">${fa(avgExam)}٪</div><div class="stat-label">میانگین آزمون</div></div>`;
+  const heat=document.getElementById("heatmap");heat.innerHTML="";
+  const names=["یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه","شنبه"];
+  let maxVal=60;
+  const rows=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    const v=(quranLog[k]||0)+(studyLog[k]||0);
+    maxVal=Math.max(maxVal,v);
+    rows.push({label:i===0?"امروز":names[d.getDay()],v});
+  }
+  rows.forEach(r=>{
+    const row=document.createElement("div");row.className="chart-row";
+    row.innerHTML=`<div class="chart-day">${r.label}</div><div class="chart-bar-bg"><div class="chart-bar-fill primary" style="width:${Math.min(100,Math.round(r.v/maxVal*100))}%"></div></div><div class="chart-val">${fa(r.v)} د</div>`;
+    heat.appendChild(row);
+  });
+  const weak=document.getElementById("weak-list");weak.innerHTML="";
+  const ws=getWeakSubjects(3);
+  if(!ws.length){weak.innerHTML=`<div style="font-size:.78rem;color:var(--success);font-weight:700;">🎉 عالیه! هنوز نقطه ضعفی ثبت نشده.</div>`;return}
+  const maxScore=Math.max(1,...ws.map(w=>w.score));
+  ws.forEach(w=>{
+    const d=document.createElement("div");d.className="weak-row";
+    d.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:3px"><span>${w.subject}</span><span style="color:var(--muted)">${fa(w.score)} امتیاز ضعف</span></div><div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${Math.round(w.score/maxScore*100)}%;background:var(--danger)"></div></div>`;
+    weak.appendChild(d);
+  });
+}
+function renderEvents(){
+  const listEl=document.getElementById("events-list");
+  const cdEl=document.getElementById("events-countdown");
+  const evs=state.events||[];
+  if(listEl){
+    listEl.innerHTML="";
+    if(!evs.length) listEl.innerHTML=`<div style="font-size:.75rem;color:var(--muted)">هنوز رویدادی اضافه نشده.</div>`;
+    evs.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(e=>{
+      const div=document.createElement("div");div.className="event-row";
+      div.innerHTML=`<span>📅 ${e.title} — ${e.date}</span><button class="err-del" data-id="${e.id}">✕</button>`;
+      div.querySelector(".err-del").addEventListener("click",()=>{
+        pushUndo();
+        state.events=(state.events||[]).filter(x=>x.id!==e.id);
+        saveAll();renderEvents();showUndoToast("رویداد حذف شد");
+      });
+      listEl.appendChild(div);
+    });
+  }
+  if(cdEl){
+    cdEl.innerHTML="";
+    const now=new Date();
+    const future=evs.map(e=>({...e,days:Math.ceil((new Date(e.date+"T00:00:00")-now)/86400000)})).filter(e=>e.days>=0).sort((a,b)=>a.days-b.days).slice(0,4);
+    if(!future.length){cdEl.innerHTML=`<div style="font-size:.78rem;color:var(--muted)">رویداد نزدیکی ثبت نشده.</div>`}
+    future.forEach(e=>{
+      const div=document.createElement("div");div.className="event-row";
+      div.innerHTML=`<span>${e.title}</span><span class="badge badge-amber">${fa(e.days)} روز دیگه</span>`;
+      cdEl.appendChild(div);
+    });
+    const examDiv=document.createElement("div");examDiv.className="event-row";
+    examDiv.innerHTML=`<span>🎯 آزمون تیزهوشان</span><span class="badge badge-purple">${fa(getDaysToExam())} روز دیگه</span>`;
+    cdEl.appendChild(examDiv);
+  }
+}
+document.getElementById("event-add").addEventListener("click",()=>{
+  const title=document.getElementById("event-title").value.trim();
+  const date=document.getElementById("event-date").value;
+  if(!title||!date)return showToast("عنوان و تاریخ رو وارد کن");
+  if(!state.events)state.events=[];
+  state.events.push({id:"ev-"+Date.now(),title,date});
+  document.getElementById("event-title").value="";document.getElementById("event-date").value="";
+  saveAll();renderEvents();renderCoach();showToast("📅 رویداد اضافه شد");
+});
+
+/* ===== EOD SUMMARY ===== */
+function showEOD(){
+  const dayName=DAYS[todayDayIdx()];
+  const tasks=getTasks(dayName,todayKey());
+  const done=tasks.filter(t=>doneTasks[`${todayKey()}_${t.id}`]).length;
+  const q=quranLog[todayKey()]||0,s=studyLog[todayKey()]||0;
+  const tom=DAYS[(todayDayIdx()+1)%7];
+  const tomTasks=getTasks(tom,tomorrowKey()).slice(0,3);
+  document.getElementById("eod-content").innerHTML=`
+    <div style="font-size:.82rem;line-height:1.95">
+      ✅ تسک‌ها: ${fa(done)} از ${fa(tasks.length)}<br>
+      📖 قرآن امروز: ${fa(q)} دقیقه<br>
+      ⏱️ تمرکز امروز: ${fa(s)} دقیقه<br>
+      🔥 استریک: ${fa(calcStreak())} روز
+    </div>
+    <div style="margin-top:9px;font-size:.78rem;font-weight:700">فردا (${tom}) شروع کن با:</div>
+    <ul style="margin:5px 10px 0;font-size:.76rem;line-height:1.8">${tomTasks.map(t=>`<li>${t.title}</li>`).join("")}</ul>
+    <div style="margin-top:9px;font-size:.78rem;color:var(--primary);font-weight:700">${MOTIVATIONS[Math.floor(Math.random()*MOTIVATIONS.length)]}</div>`;
+  document.getElementById("eod-modal").classList.add("show");
+}
+document.getElementById("close-eod").addEventListener("click",()=>document.getElementById("eod-modal").classList.remove("show"));
+document.getElementById("eod-ok").addEventListener("click",()=>document.getElementById("eod-modal").classList.remove("show"));
+function checkEndOfDay(){
+  if(new Date().getHours()>=21){
+    const k="g9_eod_"+todayKey();
+    if(!localStorage.getItem(k)){
+      localStorage.setItem(k,"1");
+      setTimeout(showEOD,600);
+    }
+  }
+}
+
+/* ===== MINI AI ===== */
+function renderAIChat(){
+  const box=document.getElementById("ai-messages");box.innerHTML="";
+  if(!aiHistory.length){
+    addAIMessage("bot","سلام قهرمان! 🤖 من دستیار مینی هوش مصنوعی برنامه‌تم. هر تغییری توی برنامه‌ت می‌خوای فقط به فارسی بگو تا خودم انجامش بدم. مثلاً بگو «امروز تعطیله و ۳۰ دقیقه قرآن خوندم» یا «کلاس فیزیک امروز کنسل شد».", "", true);
+  } else {
+    aiHistory.forEach(m=>{
+      const div=document.createElement("div");div.className=`ai-msg ${m.role}`;
+      div.innerHTML=`${m.text}${m.actionTag?`<br><span class="ai-action-tag">⚙️ ${m.actionTag}</span>`:""}`;
+      box.appendChild(div);
+    });
+  }
+  box.scrollTop=box.scrollHeight;
+  appendAISuggestions();
+  document.getElementById("ai-mode-label").textContent=state.geminiKey?"حالت آنلاین (Gemini + مینی AI)":"حالت آفلاین (مینی AI داخلی)";
+}
+function addAIMessage(role,text,actionTag="",skipSave=false){
+  if(!skipSave){aiHistory.push({role,text,actionTag});saveAll()}
+  const box=document.getElementById("ai-messages");
+  const div=document.createElement("div");div.className=`ai-msg ${role}`;
+  div.innerHTML=`${text}${actionTag?`<br><span class="ai-action-tag">⚙️ ${actionTag}</span>`:""}`;
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+  if(role==="bot") appendAISuggestions();
+}
+function appendAISuggestions(){
+  const box=document.getElementById("ai-messages");if(!box)return;
+  const old=box.querySelector(".ai-suggest");if(old)old.remove();
+  const d=document.createElement("div");d.className="ai-suggest";
+  const chips=["برنامه امروز","برنامه فردا","برنامه هوشمند","۳۰ دقیقه قرآن خوندم","انگیزه بده","برگردون"];
+  chips.forEach(t=>{
+    const b=document.createElement("button");b.className="ai-schip";b.textContent=t;
+    b.onclick=()=>{
+      if(t==="برنامه هوشمند"){document.getElementById("ai-modal").classList.remove("show");openSmartPlanModal();return}
+      document.getElementById("ai-input").value=t;handleAISend();
+    };
+    d.appendChild(b);
+  });
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function openAIModal(){
+  document.getElementById("ai-modal").classList.add("show");
+  renderAIChat();
+}
+document.getElementById("ai-fab").addEventListener("click",openAIModal);
+document.getElementById("open-ai-hero-btn").addEventListener("click",openAIModal);
+document.getElementById("open-ai-tab-btn").addEventListener("click",openAIModal);
+document.getElementById("close-ai-modal").addEventListener("click",()=>document.getElementById("ai-modal").classList.remove("show"));
+document.querySelectorAll(".ai-chip").forEach(c=>c.addEventListener("click",()=>{document.getElementById("ai-input").value=c.textContent;handleAISend()}));
+
+const STRONG=[
+  /(\d+)\s*(دقیقه|دق)\s*(قرآن|قران)/,
+  /(\d+)\s*(دقیقه|دق)\s*(ریاضی|فیزیک|علوم|هوش|ادبیات|عربی|زبان|مطالعات)/,
+  /هدف\s*(روزانه\s*)?(قرآن|قران)/,
+  /جابه|عوض/,
+  /کنسل|تعطیل|ببر|انتقال|سبک/,
+  /اضافه|بذار|بزار/,
+  /انجام دادم|تموم/,
+  /آزمون.*\d/,
+  /برگردون|بازگردان|لغو/,
+  /(\d+)\s*تست/,
+  /(\d+)\s*صفحه\s*قرآن/,
+  /برنامه\s*(امروز|فردا)/,
+  /انگیزه|خسته|حالم/,
+  /وضعیت|آمار|چقدر/,
+  /(فیزیک|هوش|ریاضی)\s*(شد|رو)\s*(شنبه|یکشنبه|دوشنبه|سه شنبه|چهارشنبه|پنجشنبه|جمعه)/
+];
+function isStrong(t){return STRONG.some(r=>r.test(t))}
+
+function processLocalMiniAI(raw){
+  const text=normalizeFa(raw);
+  const parts=text.split(/\s+و\s+|،|;|؛/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length>1&&parts.filter(isStrong).length>=2){
+    const replies=[],tags=[];
+    parts.forEach(p=>{
+      if(isStrong(p)){const r=processSingle(p);replies.push(r.reply);if(r.actionTag)tags.push(...r.actionTag.split(" • "))}
+    });
+    return {reply:replies.join("<br>"),actionTag:tags.join(" • ")};
+  }
+  return processSingle(text);
+}
+function processSingle(text){
+  // Undo
+  if(text.includes("برگردون")||text.includes("بازگردان")||text==="لغو"){
+    performUndo();
+    return {reply:"↩️ آخرین تغییر برگشت داده شد!",actionTag:"بازگردانی"};
+  }
+  // Smart plan
+  if(text.includes("برنامه هوشمند")||text.includes("برنامه‌ساز")||text.includes("برنامه ساز")){
+    setTimeout(()=>{document.getElementById("ai-modal").classList.remove("show");openSmartPlanModal()},300);
+    return {reply:"🧠 برنامه‌ساز هوشمند رو برات باز می‌کنم...",actionTag:""};
+  }
+  // Quran minutes
+  let m=text.match(/(\d+)\s*(دقیقه|دق)\s*(قرآن|قران)/);
+  if(m){
+    const mins=parseInt(m[1],10);
+    pushUndo();
+    quranLog[todayKey()]=(quranLog[todayKey()]||0)+mins;
+    addXP(15);saveAll();renderAll();
+    return {reply:`عالیه! ✅ ${fa(mins)} دقیقه قرائت قرآن برای امروز ثبت شد.`,actionTag:`ثبت ${fa(mins)} دقیقه قرآن`};
+  }
+  // Quran pages
+  m=text.match(/(\d+)\s*صفحه\s*(قرآن|قران)/);
+  if(m){
+    const p=parseInt(m[1],10);
+    pushUndo();
+    quranPages[todayKey()]=(quranPages[todayKey()]||0)+p;
+    addXP(10);saveAll();renderAll();
+    return {reply:`📖 ${fa(p)} صفحه/جزء قرآن ثبت شد!`,actionTag:`ثبت ${fa(p)} صفحه قرآن`};
+  }
+  // Study minutes
+  m=text.match(/(\d+)\s*(دقیقه|دق)\s*(ریاضی|فیزیک|علوم|هوش|ادبیات|عربی|زبان|مطالعات)/);
+  if(m){
+    const mins=parseInt(m[1],10),subj=m[3];
+    pushUndo();
+    studyLog[todayKey()]=(studyLog[todayKey()]||0)+mins;
+    addXP(20);saveAll();renderAll();
+    return {reply:`آفرین! ⏱️ ${fa(mins)} دقیقه مطالعه ${subj} ثبت شد.`,actionTag:`ثبت تمرکز ${subj}`};
+  }
+  // Tests done: "20 تست ریاضی زدم"
+  m=text.match(/(\d+)\s*تست\s*(ریاضی|فیزیک|علوم|هوش|ادبیات|عربی|زبان|مطالعات)?/);
+  if(m&&(text.includes("زدم")||text.includes("حل"))){
+    const n=parseInt(m[1],10),subj=m[2]||"";
+    const mins=Math.max(10,Math.round(n*1.5));
+    pushUndo();
+    studyLog[todayKey()]=(studyLog[todayKey()]||0)+mins;
+    addXP(10);saveAll();renderAll();
+    return {reply:`🎯 عالی! ${fa(n)} تست ${subj} زدی؛ ${fa(mins)} دقیقه به تمرکز امروز اضافه شد.`,actionTag:`ثبت ${fa(n)} تست ${subj}`};
+  }
+  // Quran goal
+  m=text.match(/هدف\s*(روزانه\s*)?(قرآن|قران)\s*(\d+)|(\d+)\s*دقیقه\s*هدف\s*قرآن/);
+  if(m){
+    const val=parseInt(m[3]||m[4],10);
+    if(val>=30){
+      pushUndo();
+      state.quranGoal=val;saveAll();initSettings();renderAll();
+      return {reply:`🎯 هدف روزانه قرآن روی ${fa(val)} دقیقه تنظیم شد!`,actionTag:`تغییر هدف قرآن`};
+    }
+  }
+  // Swap days
+  if((text.includes("جابه")||text.includes("عوض"))&&(text.includes("فردا")||text.includes("امروز"))){
+    document.getElementById("btn-swap-days").click();
+    return {reply:"🔄 برنامه امروز و فردا رو کامل با هم جابه‌جا کردم!",actionTag:"جابه‌جایی امروز و فردا"};
+  }
+  // Move/cancel class
+  if((text.includes("کنسل")||text.includes("نیست")||text.includes("تعطیل")||text.includes("ببر")||text.includes("انتقال")||text.includes("فردا"))&&
+     (text.includes("فیزیک")||text.includes("هوش")||text.includes("ریاضی")||text.includes("کلاس"))){
+    const d1=DAYS[todayDayIdx()];
+    let allToday=getTasks(d1,todayKey());
+    let matched=allToday.filter(t=>t.type==="tizo"||t.type==="normal");
+    if(text.includes("فیزیک")) matched=allToday.filter(t=>t.title.includes("فیزیک")||t.title.includes("علوم"));
+    else if(text.includes("هوش")) matched=allToday.filter(t=>t.title.includes("هوش"));
+    else if(text.includes("ریاضی")) matched=allToday.filter(t=>t.title.includes("ریاضی"));
+    if(!matched.length) return {reply:"امروز تسکی با این عنوان پیدا نکردم؛ بگو «اضافه کن ...» تا برات بذارم.",actionTag:""};
+    moveTasksToTomorrow(matched);
+    return {reply:`باشه! ✅ ${fa(matched.length)} تسک انتخاب‌شده از امروز برداشته و به فردا منتقل شد.`,actionTag:"انتقال تسک‌ها به فردا"};
+  }
+  // Holiday today / tomorrow
+  if(text.includes("امروز")&&(text.includes("تعطیل")||text.includes("خالی")||text.includes("سبک")||text.includes("پاک"))){
+    pushUndo();
+    const ov=ensureOverride(todayKey());ov.cleared=true;saveAll();renderAll();
+    return {reply:"🏖️ برنامه عادی امروز رو سبک/تعطیل کردم. با «برگردون» برمی‌گرده.",actionTag:"تعطیل/سبک کردن امروز"};
+  }
+  if(text.includes("فردا")&&(text.includes("تعطیل")||text.includes("خالی")||text.includes("سبک"))){
+    pushUndo();
+    const ov=ensureOverride(tomorrowKey());ov.cleared=true;saveAll();renderAll();
+    return {reply:"✅ برنامه عادی فردا هم خالی/تعطیل شد!",actionTag:"تعطیل کردن فردا"};
+  }
+  // Change tizo day
+  m=text.match(/(فیزیک|هوش|ریاضی)\s*(شد|رو|برای|بشه)\s*(شنبه|یکشنبه|یک شنبه|دوشنبه|دو شنبه|سه شنبه|چهارشنبه|چهار شنبه|پنجشنبه|پنج شنبه|جمعه)/);
+  if(m){
+    const subj=m[1],day=DAYS[dayIdxFromName(m[3])];
+    if(day){
+      pushUndo();
+      if(subj==="فیزیک")state.physics=day;
+      else if(subj==="هوش")state.iq=day;
+      else state.math=day;
+      saveAll();initSettings();renderAll();
+      return {reply:`📅 عالی! کلاس ${subj} تیزهوشان شد «${day}» و برنامه هفتگی به‌روز شد.`,actionTag:`تغییر روز ${subj} به ${day}`};
+    }
+  }
+  // Add task
+  if(text.includes("اضافه")||text.includes("بذار")||text.includes("بزار")||text.includes("تسک")){
+    const targetTomorrow=text.includes("فردا");
+    let title=text.replace(/^(لطفا|میخوام|می خوام)?\s*(برای فردا|برای امروز|به برنامه)?\s*(اضافه کن|بذار|بزار|تسک اضافه کن)\s*/,"").trim();
+    if(!title) title="تسک جدید مطالعه";
+    pushUndo();
+    if(targetTomorrow){
+      const ov=ensureOverride(tomorrowKey());
+      ov.extraTasks.push({id:"ai-"+Date.now(),title:title,sub:"اضافه‌شده توسط هوش مصنوعی برای فردا",type:"custom",dur:45});
+    } else {
+      const dayName=DAYS[todayDayIdx()];
+      if(!state.customTasks)state.customTasks={};
+      if(!state.customTasks[dayName])state.customTasks[dayName]=[];
+      state.customTasks[dayName].push({id:"ai-"+Date.now(),title:title});
+    }
+    saveAll();renderAll();
+    return {reply:`✅ انجام شد! تسک «${title}» برای ${targetTomorrow?"فردا":"امروز"} اضافه شد.`,actionTag:`افزودن تسک: ${title}`};
+  }
+  // Mark task done
+  if(text.includes("انجام دادم")||text.includes("تموم")||text.includes("تیک بزن")){
+    const d1=DAYS[todayDayIdx()];
+    const tasks=getTasks(d1,todayKey());
+    let target=null;
+    for(const kw of ["ریاضی","علوم","فیزیک","هوش","ادبیات","عربی","زبان","مطالعات","قرآن"]){
+      if(text.includes(kw)){target=tasks.find(t=>t.type!=="quran"&&t.title.includes(kw));if(target)break}
+    }
+    if(target){
+      doneTasks[`${todayKey()}_${target.id}`]=true;
+      addXP(10);saveAll();renderAll();
+      return {reply:`✅ تسک «${target.title}» تیک خورد و +۱۰ XP گرفتی!`,actionTag:"تیک زدن تسک"};
+    }
+    return {reply:"کدوم تسک رو انجام دادی؟ اسم درسش رو بگو (مثلاً «ریاضی رو انجام دادم»).",actionTag:""};
+  }
+  // Exam
+  m=text.match(/آزمون.*?(\d{1,3})/);
+  if(m&&text.includes("آزمون")){
+    const sc=parseInt(m[1],10);
+    if(sc>=0&&sc<=100){
+      pushUndo();
+      exams.unshift({title:"آزمون ثبت‌شده با AI",score:sc,date:toJalali()});
+      addXP(20);saveAll();renderAll();
+      return {reply:`📊 درصد ${fa(sc)}٪ آزمون ثبت شد +۲۰ XP!`,actionTag:"ثبت درصد آزمون"};
+    }
+  }
+  // Query tomorrow
+  if(text.includes("برنامه")&&text.includes("فردا")){
+    const tom=DAYS[(todayDayIdx()+1)%7];
+    const tasks=getTasks(tom,tomorrowKey());
+    return {reply:`📅 برنامه فردا (${tom}):<br>${tasks.map(t=>`• ${t.title}`).join("<br>")}`,actionTag:""};
+  }
+  // Query today
+  if(text.includes("برنامه")&&(text.includes("چیه")||text.includes("چی")||text.includes("بگو")||text.includes("امروز"))){
+    const dayName=DAYS[todayDayIdx()];
+    const tasks=getTasks(dayName,todayKey());
+    return {reply:`📅 برنامه امروز (${dayName}):<br>${tasks.map(t=>`• ${t.title}`).join("<br>")}`,actionTag:""};
+  }
+  // Motivation
+  if(text.includes("انگیزه")||text.includes("خسته")||text.includes("حالم")||text.includes("تنبل")||text.includes("بی حال")){
+    return {reply:`💪 ${MOTIVATIONS[Math.floor(Math.random()*MOTIVATIONS.length)]}`,actionTag:""};
+  }
+  // Status
+  if(text.includes("چقدر")||text.includes("امار")||text.includes("آمار")||text.includes("وضعیت")){
+    const q=quranLog[todayKey()]||0,s=studyLog[todayKey()]||0;
+    return {reply:`📊 امروز ${fa(q)} دقیقه قرآن، ${fa(s)} دقیقه تمرکز، استریک ${fa(calcStreak())} روزه و XP تو ${fa(state.xp||0)} هست. عالیه!`,actionTag:""};
+  }
+  // Help
+  if(text.includes("کمک")||text.includes("چیکار")||text.includes("چی کار")){
+    return {reply:"🤖 این‌ها رو می‌تونم:<br>• «امروز تعطیله»<br>• «کلاس فیزیک کنسل شد ببرش فردا»<br>• «جابه‌جایی امروز و فردا»<br>• «۳۰ دقیقه قرآن خوندم»<br>• «۲۰ تست ریاضی زدم»<br>• «اضافه کن برای فردا تست ریاضی»<br>• «هدف قرآن ۱۲۰ دقیقه»<br>• «فیزیک شد دوشنبه»<br>• «برنامه امروز/فردا»<br>• «انگیزه بده» • «برگردون»",actionTag:""};
+  }
+  return {reply:"🤖 متوجه دستور نشدم. مثلاً بگو: «امروز تعطیله و ۳۰ دقیقه قرآن خوندم» یا «برنامه هوشمند».",actionTag:""};
+}
+
+async function processCloudGemini(text){
+  const key=state.geminiKey;if(!key)return processLocalMiniAI(text);
+  const systemPrompt=`تو دستیار برنامه‌ریزی دانش‌آموز پایه نهم هستی. دستور فارسی را به JSON {"reply":"...","actions":[...]} تبدیل کن. اکشن‌های مجاز: clear_today, clear_tomorrow, add_task{target,title}, move_keyword_to_tomorrow{keyword}, swap_today_tomorrow, log_quran{minutes}, log_study{minutes,subject}, set_quran_goal{goal}, set_tizo_day{subject,day}, add_exam{score}, none. فقط JSON معتبر بده.`;
+  try{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:systemPrompt+"\nدستور: "+text}]}]})});
+    const data=await res.json();
+    const raw=data?.candidates?.[0]?.content?.parts?.[0]?.text||"";
+    const parsed=JSON.parse(raw.replace(/```json/g,"").replace(/```/g,"").trim());
+    pushUndo();const tags=[];
+    (parsed.actions||[]).forEach(act=>{
+      if(act.type==="clear_today"){ensureOverride(todayKey()).cleared=true;tags.push("تعطیل امروز")}
+      else if(act.type==="clear_tomorrow"){ensureOverride(tomorrowKey()).cleared=true;tags.push("تعطیل فردا")}
+      else if(act.type==="add_task"){const t=act.payload||{};if(t.target==="tomorrow")ensureOverride(tomorrowKey()).extraTasks.push({id:"ai-"+Date.now(),title:t.title||"تسک",sub:"از AI",type:"custom",dur:45});else{const d=DAYS[todayDayIdx()];state.customTasks[d]=state.customTasks[d]||[];state.customTasks[d].push({id:"ai-"+Date.now(),title:t.title||"تسک"})}tags.push("افزودن تسک")}
+      else if(act.type==="move_keyword_to_tomorrow"){const kw=act.payload?.keyword||"کلاس";const matched=getTasks(DAYS[todayDayIdx()],todayKey()).filter(x=>x.title.includes(kw));moveTasksToTomorrow(matched);tags.push("انتقال "+kw)}
+      else if(act.type==="swap_today_tomorrow"){document.getElementById("btn-swap-days").click();tags.push("جابه‌جایی")}
+      else if(act.type==="log_quran"){quranLog[todayKey()]=(quranLog[todayKey()]||0)+(act.payload?.minutes||15);addXP(15);tags.push("ثبت قرآن")}
+      else if(act.type==="log_study"){studyLog[todayKey()]=(studyLog[todayKey()]||0)+(act.payload?.minutes||25);addXP(20);tags.push("ثبت مطالعه")}
+      else if(act.type==="set_quran_goal"){state.quranGoal=act.payload?.goal||90;tags.push("هدف قرآن")}
+      else if(act.type==="set_tizo_day"){const s=act.payload?.subject,d=act.payload?.day;if(s==="فیزیک")state.physics=d;else if(s==="هوش")state.iq=d;else if(s==="ریاضی")state.math=d;tags.push("تغییر روز کلاس")}
+      else if(act.type==="add_exam"){exams.unshift({title:"آزمون از AI",score:act.payload?.score||0,date:toJalali()});tags.push("ثبت آزمون")}
+    });
+    saveAll();initSettings();renderAll();
+    return {reply:parsed.reply||"انجام شد!",actionTag:tags.join(" • ")};
+  }catch(e){return processLocalMiniAI(text)}
+}
+async function handleAISend(){
+  const inp=document.getElementById("ai-input");const txt=inp.value.trim();if(!txt)return;
+  inp.value="";addAIMessage("user",txt);
+  const res=state.geminiKey?await processCloudGemini(txt):processLocalMiniAI(txt);
+  addAIMessage("bot",res.reply,res.actionTag);
+  playBeep(620,0.22);
+}
+document.getElementById("ai-send-btn").addEventListener("click",handleAISend);
+document.getElementById("ai-input").addEventListener("keydown",e=>{if(e.key==="Enter")handleAISend()});
+let recObj=null,isRec=false;
+document.getElementById("ai-mic-btn").addEventListener("click",()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return showToast("مرورگر گفتار به متن را پشتیبانی نمی‌کند");
+  const btn=document.getElementById("ai-mic-btn");
+  if(isRec&&recObj){recObj.stop();return}
+  recObj=new SR();recObj.lang="fa-IR";recObj.interimResults=false;recObj.maxAlternatives=1;
+  recObj.onstart=()=>{isRec=true;btn.classList.add("rec");showToast("🎤 صحبت کن...")};
+  recObj.onresult=ev=>{document.getElementById("ai-input").value=ev.results[0][0].transcript;handleAISend()};
+  recObj.onerror=()=>showToast("خطا در تشخیص گفتار");
+  recObj.onend=()=>{isRec=false;btn.classList.remove("rec")};
+  recObj.start();
+});
+
+/* ===== HUB QUOTE & VISION ===== */
+function renderHubQuote(){document.getElementById("hub-quote-text").textContent=MOTIVATIONS[currentHubQuote]}
+document.getElementById("hub-next-quote").addEventListener("click",()=>{
+  currentHubQuote=(currentHubQuote+1+Math.floor(Math.random()*(MOTIVATIONS.length-1)))%MOTIVATIONS.length;
+  renderHubQuote();playBeep(600,0.25);
+});
+document.getElementById("save-vision-btn").addEventListener("click",()=>{
+  state.vision=document.getElementById("vision-input").value.trim();saveAll();renderCoach();showToast("انگیزه و چرایی‌ات ذخیره شد 💡");
+});
+
+/* ===== SETTINGS / THEME / BACKUP ===== */
+function initSettings(){
+  ["physics","iq","math"].forEach(k=>{
+    const sel=document.getElementById("sel-"+k);sel.innerHTML="";
+    DAYS.forEach(d=>{const o=document.createElement("option");o.value=d;o.textContent=d;sel.appendChild(o)});
+    sel.value=state[k];
+    sel.onchange=()=>{state[k]=sel.value;saveAll();renderAll();showToast("زمان‌بندی تیزهوشان به‌روز شد")};
+  });
+  const qg=document.getElementById("sel-qgoal");qg.value=String(state.quranGoal||90);
+  qg.onchange=()=>{state.quranGoal=+qg.value;saveAll();renderQuran();renderHome()};
+  const ed=document.getElementById("sel-examdate");ed.value=state.examDate||"2026-05-20";
+  ed.onchange=()=>{state.examDate=ed.value;saveAll();updateHeaderAndCountdown();renderEvents()};
+  document.getElementById("vision-input").value=state.vision||"";
+  document.getElementById("gemini-key-input").value=state.geminiKey||"";
+  const atb=document.getElementById("auto-theme-btn");if(atb)atb.classList.toggle("on",!!state.autoTheme);
+}
+document.getElementById("save-gemini-key").addEventListener("click",()=>{
+  state.geminiKey=document.getElementById("gemini-key-input").value.trim();saveAll();
+  document.getElementById("ai-mode-label").textContent=state.geminiKey?"حالت آنلاین (Gemini + مینی AI)":"حالت آفلاین (مینی AI داخلی)";
+  showToast(state.geminiKey?"🌐 کلید Gemini ذخیره شد!":"✅ حالت آفلاین فعال است");
+});
+document.getElementById("auto-theme-btn").addEventListener("click",()=>{
+  state.autoTheme=!state.autoTheme;saveAll();applyTheme();showToast(state.autoTheme?"🌗 تم خودکار فعال شد":"☀️ تم دستی شد");
+});
+function applyTheme(){
+  if(state.autoTheme){
+    const h=new Date().getHours();
+    state.theme=(h>=19||h<7)?"dark":"light";saveAll();
+  }
+  document.documentElement.setAttribute("data-theme",state.theme);
+  const icon=document.getElementById("theme-icon");
+  if(state.theme==="dark"){icon.innerHTML=`<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`}
+  else{icon.innerHTML=`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`}
+  const atb=document.getElementById("auto-theme-btn");if(atb)atb.classList.toggle("on",!!state.autoTheme);
+}
+document.getElementById("theme-toggle").addEventListener("click",()=>{
+  state.autoTheme=false;state.theme=state.theme==="dark"?"light":"dark";saveAll();applyTheme();
+});
+document.getElementById("export-btn").addEventListener("click",()=>{
+  const data=JSON.stringify({state,doneTasks,quranLog,quranPages,studyLog,errors,exams,masteredSyllabus,dateOverrides,taskNotes});
+  state.lastBackup=todayKey();saveAll();
+  navigator.clipboard?.writeText(data).then(()=>showToast("پشتیبان در کلیپ‌بورد کپی شد!")).catch(()=>prompt("این متن پشتیبان رو کپی کن:",data));
+});
+document.getElementById("import-btn").addEventListener("click",()=>{
+  const raw=prompt("متن پشتیبان JSON رو اینجا پیست کن:");if(!raw)return;
+  try{
+    const d=JSON.parse(raw);
+    if(d.state)state=d.state;
+    if(d.doneTasks)doneTasks=d.doneTasks;
+    if(d.quranLog)quranLog=d.quranLog;
+    if(d.quranPages)quranPages=d.quranPages;
+    if(d.studyLog)studyLog=d.studyLog;
+    if(d.errors)errors=d.errors;
+    if(d.exams)exams=d.exams;
+    if(d.masteredSyllabus)masteredSyllabus=d.masteredSyllabus;
+    if(d.dateOverrides)dateOverrides=d.dateOverrides;
+    if(d.taskNotes)taskNotes=d.taskNotes;
+    saveAll();initSettings();applyTheme();renderAll();showToast("پشتیبان بازیابی شد ✅");
+  }catch(e){showToast("فرمت پشتیبان نامعتبره")}
+});
+document.getElementById("reset-all-btn").addEventListener("click",()=>{
+  if(!confirm("مطمئنی همه اطلاعات پاک بشه؟"))return;
+  localStorage.clear();location.reload();
+});
+const notifBtn=document.getElementById("notif-btn");
+if("Notification" in window&&Notification.permission==="granted")notifBtn.classList.add("on");
+notifBtn.addEventListener("click",()=>{
+  if(!("Notification" in window))return showToast("مرورگر اعلان رو پشتیبانی نمی‌کند");
+  Notification.requestPermission().then(p=>{if(p==="granted"){notifBtn.classList.add("on");new Notification("🔔 همیار هوشمند نهم",{body:"یادآوری فعال شد! موفق باشی."})}});
+});
+function renderBackupHint(){
+  const el=document.getElementById("backup-hint");if(!el)return;
+  if(!state.lastBackup){el.textContent="💡 پیشنهاد: هفته‌ای یک‌بار خروجی پشتیبان بگیر تا اطلاعاتت امن بمونه.";return}
+  const days=Math.floor((new Date()-new Date(state.lastBackup))/86400000);
+  el.textContent=days>7?"⚠️ بیشتر از ۷ روز از آخرین پشتیبان می‌گذره؛ الان خروجی بگیر.":"✅ آخرین پشتیبان: "+fa(days)+" روز پیش";
+}
+
+/* ===== SUBTABS & NAV ===== */
+document.querySelectorAll("#plan-subtabs .sub-tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#plan-subtabs .sub-tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  const t=b.dataset.ptab;
+  document.getElementById("ptab-week").style.display=t==="week"?"block":"none";
+  document.getElementById("ptab-syllabus").style.display=t==="syllabus"?"block":"none";
+}));
+document.querySelectorAll("#syllabus-subject-pills .pill-btn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#syllabus-subject-pills .pill-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  selectedSyllabusSub=b.dataset.sub;renderSyllabus();
+}));
+document.querySelectorAll("#study-subtabs .sub-tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#study-subtabs .sub-tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  const t=b.dataset.stab;
+  document.getElementById("stab-focus").style.display=t==="focus"?"block":"none";
+  document.getElementById("stab-exams").style.display=t==="exams"?"block":"none";
+  document.getElementById("stab-errors").style.display=t==="errors"?"block":"none";
+}));
+document.querySelectorAll("#more-subtabs .sub-tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#more-subtabs .sub-tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  const t=b.dataset.mtab;
+  ["motivation","ai","analysis","roadmap","settings"].forEach(m=>{
+    document.getElementById("mtab-"+m).style.display=(m===t)?"block":"none";
+  });
+  if(t==="analysis"){renderAnalysis();renderEvents()}
+  if(t==="settings"){renderEvents();renderBackupHint()}
+}));
+document.getElementById("add-custom-task").addEventListener("click",()=>{
+  const inp=document.getElementById("new-task-input");const txt=inp.value.trim();if(!txt)return;
+  const dayName=DAYS[selectedDayIdx];
+  if(!state.customTasks)state.customTasks={};
+  if(!state.customTasks[dayName])state.customTasks[dayName]=[];
+  state.customTasks[dayName].push({id:"c_"+Date.now(),title:txt});
+  inp.value="";saveAll();renderAll();showToast("به برنامه اضافه شد ✅");
+});
+const planSearchEl=document.getElementById("plan-search");
+if(planSearchEl)planSearchEl.addEventListener("input",()=>{planSearch=planSearchEl.value;renderDaySchedule()});
+
+function switchView(viewId){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+viewId).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===viewId));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>switchView(btn.dataset.view)));
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden){updateHeaderAndCountdown();syncMissions();renderQuran();renderHome()}
+});
+
+function renderAll(){
+  updateHeaderAndCountdown();
+  renderHome();
+  renderDaysPicker();
+  renderDaySchedule();
+  renderSyllabus();
+  updateQuranRing();
+  renderQuran();
+  updatePTimer();
+  renderExams();
+  renderErrors();
+  renderBadges();
+  renderHubQuote();
+  renderEvents();
+  renderAnalysis();
+  renderBackupHint();
+  checkBadges();
+}
+
+/* INIT */
+applyTheme();
+initSettings();
+loadQTimerState();
+loadPTimerState();
+renderAll();
+renderAIChat();
+checkDailyMotivation();
+checkEndOfDay();
+setInterval(updateHeaderAndCountdown,60000);
+setInterval(()=>{if(state.autoTheme)applyTheme()},600000);
+</script>
+</body>
+</html>
