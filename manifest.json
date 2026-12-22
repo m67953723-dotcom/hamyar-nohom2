@@ -1,7 +1,7 @@
 {
   "name": "همیار هوشمند نهم",
   "short_name": "همیار نهم",
-  "start_url": "barnameh.html",
+  "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
